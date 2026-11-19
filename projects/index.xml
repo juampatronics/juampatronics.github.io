@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Projects on Perception, Action and Code</title>
+		<link>https://juampatronics.com/projects/</link>
+		<description>Recent content in Projects on Perception, Action and Code</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<atom:link href="https://juampatronics.com/projects/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ipyllm</title>
+				<link>https://juampatronics.com/projects/ipyllm/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://juampatronics.com/projects/ipyllm/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://juampatronics.com/ipyllm&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;ipyllm&lt;/a&gt; is an open source IPython extension that seamlessly integrates Large Language Models (LLMs) into your live IPython environment. Built on top of the versatile &lt;a href=&#34;https://llm.datasette.io/en/stable/usage.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;llm&lt;/a&gt; package, ipyllm integrates an agent with full access to your IPython environment, so it can reason about your actual state of the application and IPython history. Caution: it runs code in your environment too.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Contextual Debugging&lt;/strong&gt;: when you are hunting a performance issue or a bug, your model can only reason with your code and some logs or tracecalls you feed into the chat. It would be even more helpful, if your agent could access and even interact with the current state of your application.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Effortless Data Exploration&lt;/strong&gt;: ask &lt;code&gt;%llm What columns in &lt;/code&gt;df&lt;code&gt; have missing values?&lt;/code&gt; and the model inspects the live variables, writes the code and executes it in your session.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Diagnostic Shell Integration&lt;/strong&gt;: run commands inside &lt;code&gt;%%llm --run&lt;/code&gt; and let the model explain failures and suggest fixes.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The code is freely available at &lt;a href=&#34;https://github.com/juampatronics/ipyllm&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;GitHub&lt;/a&gt; and can be installed from &lt;a href=&#34;https://pypi.org/project/ipyllm/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;PyPI&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>pyroff</title>
+				<link>https://juampatronics.com/projects/pyroff/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://juampatronics.com/projects/pyroff/</guid>
+				<description>&lt;p&gt;pyroff is a family of Python transpilers that revive the &lt;a href=&#34;https://troff.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;troff&lt;/a&gt; preprocessor mini-languages for modern tooling. Instead of one monolithic program, the ecosystem follows the Unix philosophy: small tools, each doing one job — &lt;a href=&#34;https://en.wikipedia.org/wiki/Eqn_%28software%29&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;eqn&lt;/a&gt; for mathematics, &lt;code&gt;tbl&lt;/code&gt; for tables, &lt;code&gt;pic&lt;/code&gt; for diagrams — each translated into a modern output format.&lt;/p&gt;&#xA;&lt;p&gt;The first to be ready is the &lt;code&gt;eqn → LaTeX&lt;/code&gt; pipeline, deployed with &lt;a href=&#34;https://pyodide.org/en/stable/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pyodide&lt;/a&gt; so the compiler runs entirely inside the user&amp;rsquo;s browser: the resulting LaTeX is rendered via &lt;a href=&#34;https://katex.org&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;KaTeX&lt;/a&gt;, with no server involved. You can try it &lt;a href=&#34;https://juampatronics.com/eqn&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;online&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

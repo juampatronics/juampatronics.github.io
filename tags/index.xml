@@ -2,106 +2,113 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Tags on Perception, Action and Code</title>
-		<link>https://juampatronics.github.io/tags/</link>
+		<link>https://juampatronics.com/tags/</link>
 		<description>Recent content in Tags on Perception, Action and Code</description>
 		<generator>Hugo</generator>
-		<language>en-us</language>
+		<language>en-US</language>
 		
 		
 		
 		
 			<lastBuildDate>Thu, 05 Nov 2026 14:37:49 +0100</lastBuildDate>
 		
-			<atom:link href="https://juampatronics.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://juampatronics.com/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Ipyllm</title>
-				<link>https://juampatronics.github.io/tags/ipyllm/</link>
+				<link>https://juampatronics.com/tags/ipyllm/</link>
 				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/ipyllm/</guid>
+				<guid>https://juampatronics.com/tags/ipyllm/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Ipython</title>
-				<link>https://juampatronics.github.io/tags/ipython/</link>
+				<link>https://juampatronics.com/tags/ipython/</link>
 				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/ipython/</guid>
+				<guid>https://juampatronics.com/tags/ipython/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>LLMs</title>
-				<link>https://juampatronics.github.io/tags/llms/</link>
+				<link>https://juampatronics.com/tags/llms/</link>
 				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/llms/</guid>
+				<guid>https://juampatronics.com/tags/llms/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Release</title>
-				<link>https://juampatronics.github.io/tags/release/</link>
+				<link>https://juampatronics.com/tags/release/</link>
 				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/release/</guid>
+				<guid>https://juampatronics.com/tags/release/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Assisted Debugging</title>
-				<link>https://juampatronics.github.io/tags/assisted-debugging/</link>
+				<link>https://juampatronics.com/tags/assisted-debugging/</link>
 				<pubDate>Sun, 01 Nov 2026 10:14:46 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/assisted-debugging/</guid>
+				<guid>https://juampatronics.com/tags/assisted-debugging/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Django</title>
-				<link>https://juampatronics.github.io/tags/django/</link>
+				<link>https://juampatronics.com/tags/django/</link>
 				<pubDate>Sun, 01 Nov 2026 10:14:46 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/django/</guid>
+				<guid>https://juampatronics.com/tags/django/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>AI Coding</title>
-				<link>https://juampatronics.github.io/tags/ai-coding/</link>
+				<link>https://juampatronics.com/tags/ai-coding/</link>
 				<pubDate>Fri, 30 Oct 2026 23:54:38 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/ai-coding/</guid>
+				<guid>https://juampatronics.com/tags/ai-coding/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Reproducibility</title>
-				<link>https://juampatronics.github.io/tags/reproducibility/</link>
+				<link>https://juampatronics.com/tags/reproducibility/</link>
 				<pubDate>Fri, 30 Oct 2026 23:54:38 +0100</pubDate>
-				<guid>https://juampatronics.github.io/tags/reproducibility/</guid>
+				<guid>https://juampatronics.com/tags/reproducibility/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Compiler</title>
-				<link>https://juampatronics.github.io/tags/compiler/</link>
+				<link>https://juampatronics.com/tags/compiler/</link>
 				<pubDate>Tue, 13 Oct 2026 22:15:02 +0200</pubDate>
-				<guid>https://juampatronics.github.io/tags/compiler/</guid>
+				<guid>https://juampatronics.com/tags/compiler/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Pyodide</title>
-				<link>https://juampatronics.github.io/tags/pyodide/</link>
+				<link>https://juampatronics.com/tags/pyodide/</link>
 				<pubDate>Tue, 13 Oct 2026 22:15:02 +0200</pubDate>
-				<guid>https://juampatronics.github.io/tags/pyodide/</guid>
+				<guid>https://juampatronics.com/tags/pyodide/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Pyroff</title>
+				<link>https://juampatronics.com/tags/pyroff/</link>
+				<pubDate>Tue, 13 Oct 2026 22:15:02 +0200</pubDate>
+				<guid>https://juampatronics.com/tags/pyroff/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Text Processing</title>
-				<link>https://juampatronics.github.io/tags/text-processing/</link>
+				<link>https://juampatronics.com/tags/text-processing/</link>
 				<pubDate>Tue, 13 Oct 2026 22:15:02 +0200</pubDate>
-				<guid>https://juampatronics.github.io/tags/text-processing/</guid>
+				<guid>https://juampatronics.com/tags/text-processing/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>WebAssembly</title>
-				<link>https://juampatronics.github.io/tags/webassembly/</link>
+				<link>https://juampatronics.com/tags/webassembly/</link>
 				<pubDate>Tue, 13 Oct 2026 22:15:02 +0200</pubDate>
-				<guid>https://juampatronics.github.io/tags/webassembly/</guid>
+				<guid>https://juampatronics.com/tags/webassembly/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>PyPI</title>
-				<link>https://juampatronics.github.io/tags/pypi/</link>
+				<link>https://juampatronics.com/tags/pypi/</link>
 				<pubDate>Sun, 11 Oct 2026 23:57:42 +0200</pubDate>
-				<guid>https://juampatronics.github.io/tags/pypi/</guid>
+				<guid>https://juampatronics.com/tags/pypi/</guid>
 				<description></description>
 			</item>
 	</channel>

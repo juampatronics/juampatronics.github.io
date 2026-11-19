@@ -2,91 +2,100 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://juampatronics.github.io/authors/</loc>
+    <loc>https://juampatronics.com/projects/ipyllm/</loc>
+  </url><url>
+    <loc>https://juampatronics.com/projects/pyroff/</loc>
+  </url><url>
+    <loc>https://juampatronics.com/authors/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/series/ipyllm/</loc>
+    <loc>https://juampatronics.com/series/ipyllm/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/ipyllm/</loc>
+    <loc>https://juampatronics.com/tags/ipyllm/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/ipython/</loc>
+    <loc>https://juampatronics.com/tags/ipython/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/</loc>
+    <loc>https://juampatronics.com/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/llms/</loc>
+    <loc>https://juampatronics.com/tags/llms/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/ipyllm_whats_new_since_040/</loc>
+    <loc>https://juampatronics.com/posts/ipyllm_whats_new_since_040/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/</loc>
+    <loc>https://juampatronics.com/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/</loc>
+    <loc>https://juampatronics.com/posts/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/release/</loc>
+    <loc>https://juampatronics.com/tags/release/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/series/</loc>
+    <loc>https://juampatronics.com/series/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/</loc>
+    <loc>https://juampatronics.com/tags/</loc>
     <lastmod>2026-11-05T14:37:49+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/ipyllm_040_release/</loc>
+    <loc>https://juampatronics.com/posts/ipyllm_040_release/</loc>
     <lastmod>2026-11-03T12:48:25+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/assisted-debugging/</loc>
+    <loc>https://juampatronics.com/tags/assisted-debugging/</loc>
     <lastmod>2026-11-01T10:14:46+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/django/</loc>
+    <loc>https://juampatronics.com/tags/django/</loc>
     <lastmod>2026-11-01T10:14:46+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/assisting_django_development/</loc>
+    <loc>https://juampatronics.com/posts/assisting_django_development/</loc>
     <lastmod>2026-11-01T10:14:46+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/ai-coding/</loc>
+    <loc>https://juampatronics.com/tags/ai-coding/</loc>
     <lastmod>2026-10-30T23:54:38+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/new_ipyllm_version/</loc>
+    <loc>https://juampatronics.com/posts/new_ipyllm_version/</loc>
     <lastmod>2026-10-30T23:54:38+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/reproducibility/</loc>
+    <loc>https://juampatronics.com/tags/reproducibility/</loc>
     <lastmod>2026-10-30T23:54:38+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/compiler/</loc>
+    <loc>https://juampatronics.com/tags/compiler/</loc>
     <lastmod>2026-10-13T22:15:02+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/eqn2latex/</loc>
+    <loc>https://juampatronics.com/posts/eqn2latex/</loc>
     <lastmod>2026-10-13T22:15:02+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/pyodide/</loc>
+    <loc>https://juampatronics.com/tags/pyodide/</loc>
     <lastmod>2026-10-13T22:15:02+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/text-processing/</loc>
+    <loc>https://juampatronics.com/tags/pyroff/</loc>
     <lastmod>2026-10-13T22:15:02+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/webassembly/</loc>
+    <loc>https://juampatronics.com/tags/text-processing/</loc>
     <lastmod>2026-10-13T22:15:02+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/tags/pypi/</loc>
+    <loc>https://juampatronics.com/tags/webassembly/</loc>
+    <lastmod>2026-10-13T22:15:02+02:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/pypi/</loc>
     <lastmod>2026-10-11T23:57:42+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/posts/ipyllm/</loc>
+    <loc>https://juampatronics.com/posts/ipyllm/</loc>
     <lastmod>2026-10-11T23:57:42+02:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/about/</loc>
+    <loc>https://juampatronics.com/about/</loc>
     <lastmod>2019-02-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.github.io/photo_selection/</loc>
+    <loc>https://juampatronics.com/photo_selection/</loc>
   </url><url>
-    <loc>https://juampatronics.github.io/categories/</loc>
+    <loc>https://juampatronics.com/categories/</loc>
   </url><url>
-    <loc>https://juampatronics.github.io/contact/</loc>
+    <loc>https://juampatronics.com/contact/</loc>
+  </url><url>
+    <loc>https://juampatronics.com/projects/</loc>
   </url>
 </urlset>

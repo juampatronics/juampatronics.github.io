@@ -2,14 +2,14 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Categories on Perception, Action and Code</title>
-		<link>https://juampatronics.github.io/categories/</link>
+		<link>https://juampatronics.com/categories/</link>
 		<description>Recent content in Categories on Perception, Action and Code</description>
 		<generator>Hugo</generator>
-		<language>en-us</language>
+		<language>en-US</language>
 		
 		
 		
 		
-			<atom:link href="https://juampatronics.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://juampatronics.com/categories/index.xml" rel="self" type="application/rss+xml" />
 	</channel>
 </rss>
