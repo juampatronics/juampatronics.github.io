@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -446,6 +446,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-variable-names-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete variable names in a prompt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-models-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the model's work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -568,6 +590,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-variable-names-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete variable names in a prompt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-models-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the model's work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -636,7 +680,14 @@ starts with variable names and Python types only, and can request additional
 context through tools:</p>
 <ul>
 <li><code>list_variables</code> lists visible names and types.</li>
-<li><code>inspect_variable</code> returns a bounded representation of one variable.</li>
+<li><code>describe_object</code> returns bounded, type-specific metadata for one variable.
+  It starts compact (<code>detail='summary'</code>) and is progressively expandable with
+  <code>detail='detail'</code> (per-column breakdowns, missing values, statistics such as
+  mean/std/median and 1.5×IQR outlier fences for float data) or
+  <code>detail='full'</code> (sample values, a head preview, or source code). NumPy
+  arrays, pandas objects, PyTorch tensors and modules, matplotlib figures,
+  scikit-learn estimators, and Python functions each get a tailored
+  description; the output never grows with the object's size.</li>
 <li><code>get_history</code> reads recent inputs, or a requested IPython history range such
   as <code>1-5</code>.</li>
 <li><code>execute_code</code> runs code in the active shell, allowing it to use live objects
@@ -650,11 +701,12 @@ is piped (or <code>NO_COLOR</code> is set) the styling is turned off and the tex
 <p>After every prompt, <code>ipyllm</code> prints a dim line reporting the tokens used by
 that prompt and the running total for the session, both read from the model
 provider's usage via the <code>llm</code> Python API:</p>
-<pre><code>tokens · last prompt: 351 (327 in, 24 out) · session: 702 (654 in, 48 out) · model: gpt-4o
+<pre><code>tokens · last prompt: 351 (327 in, 24 out) · session: 702 (654 in, 48 out) · tools: 2 · model: gpt-4o
 </code></pre>
 <p>"last prompt" counts every model round that prompt triggered (a prompt that
-makes tool calls sums all of its rounds), and "session" is the cumulative total
-for that model in this IPython session. When you switch models with
+makes tool calls sums all of its rounds), "tools" counts how many times the
+model called a tool during that prompt, and "session" is the cumulative token
+total for that model in this IPython session. When you switch models with
 <code>%llm --model</code>, each model keeps its own running total. Review the per-model
 totals at any time with:</p>
 <pre><code class="language-ipython">%llm --tokens
@@ -725,7 +777,7 @@ variables:</p>
 for example <code>header</code> and <code>config</code>. If you already use <code>IPython.embed()</code>,
 load the extension inside the shell with <code>%load_ext ipyllm</code> instead.</p>
 <p>Because the shell runs in the same process and frame, <code>ipyllm</code>'s tools
-(<code>list_variables</code>, <code>inspect_variable</code>, <code>get_history</code>, <code>execute_code</code>) operate
+(<code>list_variables</code>, <code>describe_object</code>, <code>get_history</code>, <code>execute_code</code>) operate
 directly on the local names at that point in the code. You can ask the model
 to trace how an unexpected value was produced, check state of earlier
 variables, or run fix-and-retry experiments on the live objects before
@@ -807,6 +859,61 @@ with a clear error.</p>
 for media) is included in the request to the model. Review the files and
 the provider's data handling before referencing sensitive ones.</p>
 </div>
+<h2 id="complete-variable-names-in-a-prompt">Complete variable names in a prompt</h2>
+<p>While you are writing a <code>%llm</code> or <code>%%llm</code> prompt, you can autocomplete the
+variables that are live in your session. Type part of a name and press TAB —
+the fragment is fuzzy-matched against the visible names of the shell (via
+<code>rapidfuzz</code>, the same scoring as the <code>@@</code> file search) and the best matches
+are offered:</p>
+<pre><code class="language-ipython">%llm Explain cust&lt;TAB&gt; and what it is used for.
+# -&gt; %llm Explain customer_data and what it is used for.
+</code></pre>
+<p>Completion works on <strong>any line</strong> of a <code>%%llm</code> cell, not just the first:</p>
+<pre><code class="language-ipython">%%llm
+Plot cust&lt;TAB&gt; with matplotlib.
+# -&gt;
+%%llm
+Plot customer_data with matplotlib.
+</code></pre>
+<p>Names that start with an underscore (private and dunder names such as
+<code>_helper</code> or <code>__name__</code>) are excluded. A word you are not trying to complete
+simply yields no matches, and a word you start with <code>@</code> is left to the <code>@</code> /
+<code>@@</code> file matchers above, so the two never fight over the same word.</p>
+<p>The completed name is inserted as plain text in the prompt; it is not sent to
+the model as a reference, so <code>list_variables</code> and the other tools still see the
+live value.</p>
+<h2 id="reading-the-models-work">Reading the model's work</h2>
+<p>As a prompt is processed, <code>ipyllm</code> renders the model's activity so you can see
+progress:</p>
+<ul>
+<li>the model's reply text streams to the terminal as it is produced, with its
+  reasoning (thinking) shown dimmed on its own line above the answer;</li>
+<li>each tool call is drawn as a bordered panel titled with the tool name,
+  showing the input, a separating rule, and the output;</li>
+<li>code passed to a tool (for example the <code>code</code> argument of <code>execute_code</code>) is
+  syntax-highlighted.</li>
+</ul>
+<p>This keeps the terminal readable: you see <em>what</em> the model did and <em>how often</em>
+it called tools (the token line reports a <code>tools: N</code> count) without the raw
+stream of intermediate output flooding the screen.</p>
+<p>For a durable record you can read afterwards, enable the trace log with
+<code>%llm --trace FILE</code>. Every model reply, every tool call (name, input, output),
+and a per-prompt summary (tool-call count and token usage) are appended to
+<code>FILE</code> as clean, plain text:</p>
+<pre><code class="language-ipython">%llm --trace diagnostics.log
+%llm Explain why the last computation failed and fix it.
+%llm --trace off
+</code></pre>
+<p><code>FILE</code> may be any file path. When driving <code>ipyllm</code> from Python (rather than a
+magic), the trace target can also be any file-like object — a <code>StringIO</code>, a
+pty, an already-open file — by calling <code>set_trace</code> on the <code>IpyllmMagics</code>
+instance directly:</p>
+<pre><code class="language-ipython">from io import StringIO
+llm_magics.set_trace(StringIO())   # or a path: llm_magics.set_trace(&quot;diagnostics.log&quot;)
+</code></pre>
+<p>The trace is written in append mode so a session's log accumulates across
+prompts. Stop it with <code>%llm --trace off</code>, or set a default with the
+<code>trace_file</code> key in <code>.ipyllmrc</code>.</p>
 <h2 id="commands">Commands</h2>
 <table>
 <thead>
@@ -847,6 +954,14 @@ the provider's data handling before referencing sensitive ones.</p>
 <tr>
 <td><code>%llm --save off</code></td>
 <td>Stop saving to the current script.</td>
+</tr>
+<tr>
+<td><code>%llm --trace FILE</code></td>
+<td>Append every model reply and tool call to <code>FILE</code> for later diagnosis.</td>
+</tr>
+<tr>
+<td><code>%llm --trace off</code></td>
+<td>Stop writing to the trace log.</td>
 </tr>
 <tr>
 <td><code>%llm --resume FILE.py</code></td>
@@ -942,6 +1057,7 @@ model = ollama/llama3
 require_approval = on
 debug = off
 save_session = off
+trace_file = off
 chain_limit = 10
 </code></pre>
 <p>Recognized keys (all optional):</p>
@@ -972,6 +1088,11 @@ chain_limit = 10
 <tr>
 <td><code>save_session</code></td>
 <td>Session script to append to, or none.</td>
+<td>a file path, <code>off</code>, or omit</td>
+</tr>
+<tr>
+<td><code>trace_file</code></td>
+<td>Trace log for model output and tool calls, or none.</td>
 <td>a file path, <code>off</code>, or omit</td>
 </tr>
 <tr>
@@ -1087,10 +1208,10 @@ change the values for the current shell and can be persisted with
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
