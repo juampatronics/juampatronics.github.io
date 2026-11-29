@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Thu, 05 Nov 2026 14:37:49 +0100</lastBuildDate>
+			<lastBuildDate>Sun, 29 Nov 2026 15:57:24 +0100</lastBuildDate>
 		
 			<atom:link href="https://juampatronics.com/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -26,6 +26,13 @@
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>https://juampatronics.com/projects/pyroff/</guid>
 				<description>&lt;p&gt;pyroff is a family of Python transpilers that revive the &lt;a href=&#34;https://troff.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;troff&lt;/a&gt; preprocessor mini-languages for modern tooling. Instead of one monolithic program, the ecosystem follows the Unix philosophy: small tools, each doing one job — &lt;a href=&#34;https://en.wikipedia.org/wiki/Eqn_%28software%29&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;eqn&lt;/a&gt; for mathematics, &lt;code&gt;tbl&lt;/code&gt; for tables, &lt;code&gt;pic&lt;/code&gt; for diagrams — each translated into a modern output format.&lt;/p&gt;&#xA;&lt;p&gt;The first to be ready is the &lt;code&gt;eqn → LaTeX&lt;/code&gt; pipeline, deployed with &lt;a href=&#34;https://pyodide.org/en/stable/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pyodide&lt;/a&gt; so the compiler runs entirely inside the user&amp;rsquo;s browser: the resulting LaTeX is rendered via &lt;a href=&#34;https://katex.org&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;KaTeX&lt;/a&gt;, with no server involved. You can try it &lt;a href=&#34;https://juampatronics.com/eqn&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;online&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Error handling in ipyllm</title>
+				<link>https://juampatronics.com/posts/error_handling_in_ipyllm/</link>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<guid>https://juampatronics.com/posts/error_handling_in_ipyllm/</guid>
+				<description>&lt;h1 id=&#34;error-handling-for-coding-agents-in-a-live-repl&#34;&gt;&#xA;  Error Handling for Coding Agents in a Live REPL&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#error-handling-for-coding-agents-in-a-live-repl&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;I just released a patch version of ipyllm that addresses some important aspects of error handling, improving both the user experience and the overall robustness of the tool. I thought it might be worth explaining how error handling works in ipyllm, since it is one of the areas where the tool&amp;rsquo;s differences from standard coding agents become most apparent.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Making ipyllm a better coding companion</title>

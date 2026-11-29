@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 05 Nov 2026 14:37:49 +0100</lastBuildDate>
+			<lastBuildDate>Sun, 29 Nov 2026 15:57:24 +0100</lastBuildDate>
 		
 			<atom:link href="https://juampatronics.com/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Error handling in ipyllm</title>
+				<link>https://juampatronics.com/posts/error_handling_in_ipyllm/</link>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<guid>https://juampatronics.com/posts/error_handling_in_ipyllm/</guid>
+				<description>&lt;h1 id=&#34;error-handling-for-coding-agents-in-a-live-repl&#34;&gt;&#xA;  Error Handling for Coding Agents in a Live REPL&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#error-handling-for-coding-agents-in-a-live-repl&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;I just released a patch version of ipyllm that addresses some important aspects of error handling, improving both the user experience and the overall robustness of the tool. I thought it might be worth explaining how error handling works in ipyllm, since it is one of the areas where the tool&amp;rsquo;s differences from standard coding agents become most apparent.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Making ipyllm a better coding companion</title>
 				<link>https://juampatronics.com/posts/ipyllm_whats_new_since_040/</link>

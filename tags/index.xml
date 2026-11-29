@@ -10,28 +10,42 @@
 		
 		
 		
-			<lastBuildDate>Thu, 05 Nov 2026 14:37:49 +0100</lastBuildDate>
+			<lastBuildDate>Sun, 29 Nov 2026 15:57:24 +0100</lastBuildDate>
 		
 			<atom:link href="https://juampatronics.com/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>AI Coding</title>
+				<link>https://juampatronics.com/tags/ai-coding/</link>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/ai-coding/</guid>
+				<description></description>
+			</item>
+			<item>
 				<title>Ipyllm</title>
 				<link>https://juampatronics.com/tags/ipyllm/</link>
-				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/ipyllm/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Ipython</title>
 				<link>https://juampatronics.com/tags/ipython/</link>
-				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/ipython/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>LLMs</title>
 				<link>https://juampatronics.com/tags/llms/</link>
-				<pubDate>Thu, 05 Nov 2026 14:37:49 +0100</pubDate>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/llms/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>PyPI</title>
+				<link>https://juampatronics.com/tags/pypi/</link>
+				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/pypi/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -53,13 +67,6 @@
 				<link>https://juampatronics.com/tags/django/</link>
 				<pubDate>Sun, 01 Nov 2026 10:14:46 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/django/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AI Coding</title>
-				<link>https://juampatronics.com/tags/ai-coding/</link>
-				<pubDate>Fri, 30 Oct 2026 23:54:38 +0100</pubDate>
-				<guid>https://juampatronics.com/tags/ai-coding/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -102,13 +109,6 @@
 				<link>https://juampatronics.com/tags/webassembly/</link>
 				<pubDate>Tue, 13 Oct 2026 22:15:02 +0200</pubDate>
 				<guid>https://juampatronics.com/tags/webassembly/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>PyPI</title>
-				<link>https://juampatronics.com/tags/pypi/</link>
-				<pubDate>Sun, 11 Oct 2026 23:57:42 +0200</pubDate>
-				<guid>https://juampatronics.com/tags/pypi/</guid>
 				<description></description>
 			</item>
 	</channel>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+  Error handling in ipyllm · Perception, Action and Code
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Juan Pablo de la Cruz Gutiérrez">
+<meta name="description" content="Error Handling for Coding Agents in a Live REPL">
+<meta name="keywords" content="blog, computer vision, AI, personal">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Error handling in ipyllm">
+	<meta name="twitter:description" content="Error Handling for Coding Agents in a Live REPL">
+
+<meta property="og:url" content="https://juampatronics.com/posts/error_handling_in_ipyllm/">
+	<meta property="og:site_name" content="Perception, Action and Code">
+	<meta property="og:title" content="Error handling in ipyllm">
+	<meta property="og:description" content="Error Handling for Coding Agents in a Live REPL">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-11-29T15:57:24+01:00">
+		<meta property="article:modified_time" content="2026-11-29T15:57:24+01:00">
+		<meta property="article:tag" content="Ipython">
+		<meta property="article:tag" content="LLMs">
+		<meta property="article:tag" content="Ipyllm">
+		<meta property="article:tag" content="PyPI">
+		<meta property="article:tag" content="AI Coding">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm_whats_new_since_040/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm_040_release/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/assisting_django_development/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/new_ipyllm_version/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm/">
+
+
+
+
+<link rel="canonical" href="https://juampatronics.com/posts/error_handling_in_ipyllm/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.min.5e94c1acf7aa2066035cf2764ae3e4fe39db101d68b870f919966100d51fb861.css" integrity="sha256-XpTBrPeqIGYDXPJ2SuPk/jnbEB1ouHD5GZZhANUfuGE=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+ 
+
+
+  
+  
+    
+    <link rel="stylesheet" href="/scss/custom.min.5061e5f966266cbec93bb74df6a36afbbce676ec153d0af87bc4a4d1f0c753a0.css" integrity="sha256-UGHl&#43;WYmbL7JO7dN9qNq&#43;7zmduwVPQr4e8Sk0fDHU6A=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://juampatronics.com/#website","@type":"WebSite","name":"Perception, Action and Code","url":"https://juampatronics.com/"},{"@id":"https://juampatronics.com/#person","@type":"Person","description":"Home page of Juan Pablo de la Cruz Gutiérrez. Juampatronics. Machine Vision. Software tools. Robotics. Product management.","image":"https://juampatronics.com/images/avatar.webp","jobTitle":"Computer Vision Architect","name":"Juan Pablo de la Cruz Gutiérrez","sameAs":["https://github.com/juampatronics/","https://www.linkedin.com/in/juanpablocg/","https://www.instagram.com/juampatronics/","https://www.flickr.com/photos/juampatronics"],"url":"https://juampatronics.com/"},{"@id":"https://juampatronics.com/posts/error_handling_in_ipyllm/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://juampatronics.com/posts/","name":"Blog","position":1},{"@type":"ListItem","item":"https://juampatronics.com/posts/error_handling_in_ipyllm/","name":"Error handling in ipyllm","position":2}]},{"@id":"https://juampatronics.com/posts/error_handling_in_ipyllm/#webpage","@type":"WebPage","breadcrumb":{"@id":"https://juampatronics.com/posts/error_handling_in_ipyllm/#breadcrumb"},"isPartOf":{"@id":"https://juampatronics.com/#website"},"mainEntity":{"@id":"https://juampatronics.com/posts/error_handling_in_ipyllm/#blogposting"},"name":"Error handling in ipyllm","primaryImageOfPage":"https://juampatronics.com/images/avatar.webp","url":"https://juampatronics.com/posts/error_handling_in_ipyllm/"},{"@id":"https://juampatronics.com/posts/error_handling_in_ipyllm/#blogposting","@type":"BlogPosting","author":{"@id":"https://juampatronics.com/#person"},"dateModified":"2026-11-29T14:57:24Z","datePublished":"2026-11-29T14:57:24Z","description":"Error Handling for Coding Agents in a Live REPL","headline":"Error handling in ipyllm","image":"https://juampatronics.com/images/avatar.webp","isPartOf":{"@id":"https://juampatronics.com/posts/#blog"},"mainEntityOfPage":{"@id":"https://juampatronics.com/posts/error_handling_in_ipyllm/#webpage"},"publisher":{"@id":"https://juampatronics.com/#person"},"url":"https://juampatronics.com/posts/error_handling_in_ipyllm/"}]}
+</script>
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-auto">
+  
+<div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="https://juampatronics.com/">
+      Perception, Action and Code
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">
+                
+                  Blog
+                
+              </a>
+            </li>
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/photo_selection/">
+                
+                  Photos
+                
+              </a>
+            </li>
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">
+                
+                  Projects
+                
+              </a>
+            </li>
+          
+        
+        
+      </ul>
+    
+  </section>
+</nav>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          
+          <h1 class="title">
+            <a class="title-link" href="https://juampatronics.com/posts/error_handling_in_ipyllm/">
+              Error handling in ipyllm
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-11-29T15:57:24&#43;01:00">
+                November 29, 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              6-minute read
+            </span>
+          </div>
+          <div class="authors">
+  <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <a href="/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/">Juan Pablo De La Cruz Gutiérrez</a></div>
+
+          
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/ipython/">Ipython</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/llms/">LLMs</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/ipyllm/">Ipyllm</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/pypi/">PyPI</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/ai-coding/">AI Coding</a>
+    </span></div>
+
+        </div>
+      </header>
+
+      
+
+
+      <div class="post-content">
+        
+        <h1 id="error-handling-for-coding-agents-in-a-live-repl">
+  Error Handling for Coding Agents in a Live REPL
+  <a class="heading-link" href="#error-handling-for-coding-agents-in-a-live-repl">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>I just released a patch version of ipyllm that addresses some important aspects of error handling, improving both the user experience and the overall robustness of the tool. I thought it might be worth explaining how error handling works in ipyllm, since it is one of the areas where the tool&rsquo;s differences from standard coding agents become most apparent.</p>
+<p>Most coding assistants work on a copy of your work, in a sandbox, on their own clock. Rollbacks are cheap, so they can afford to be loose. <a href="https://juampatronics.com/ipyllm"  class="external-link" target="_blank" rel="noopener">ipyllm</a> is the opposite: it works in your session, <em>on your clock</em>. The model can see the variables you actually computed and the state you actually earned — that&rsquo;s the power. But it also means there&rsquo;s no snapshot to undo a bad assignment, no background thread to hide a slow round in, and no protocol buffer between the model and your namespace. A stray <code>df = df[...]</code> is gone for good; a long request blocks the prompt line; a wasted token eats into your quota while you watch.</p>
+<p>Those constraints determine the design, and three rules follow from them:</p>
+<ol>
+<li>
+<p><strong>Minimum sufficient autonomy</strong> — hard limits (the chain limit) on how long the model may act unattended, because the blast radius is your live namespace.</p>
+</li>
+<li>
+<p><strong>Everything visible</strong> — every round, every tool call, every observation, on screen and in the trace log; you can always see what the model is about to do and what it has seen.</p>
+</li>
+<li>
+<p><strong>Failures as diagnostics</strong> — the REPL&rsquo;s entire interface is what it prints, so an error must be actionable advice, not a stack dump; and the failure the model sees must contain enough information to fix the problem in a single round.</p>
+</li>
+</ol>
+<p>The changes in this release — targeted provider diagnostics, a re-entrancy guard, and traceback tails fed back to the model — are each an application of one of these rules to a concrete failure mode. From an outside perspective, the underlying principle can be framed as follows:</p>
+<blockquote>
+<p>A failure has two readers. The human at the terminal needs a short, actionable diagnosis. The model needs a dense, bounded observation. Render each one appropriately, and most agentic failure modes become cheaper to handle.</p>
+</blockquote>
+<h2 id="human-facing-from-traceback-dump-to-targeted-advice">
+  Human-facing: from traceback dump to targeted advice
+  <a class="heading-link" href="#human-facing-from-traceback-dump-to-targeted-advice">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The default in most CLI and REPL tooling is <code>except Exception: print(str(exc))</code> — or worse, a full stack dump. Either way, the human is left to interpret the error. ipyllm maps failure classes to actionable advice instead:</p>
+<ul>
+<li>
+<p><strong>Tolerant capability detection.</strong> The set of catchable provider errors is assembled at import time from whichever packages are installed — httpx transport errors, Ollama&rsquo;s <code>ResponseError</code>, and llm&rsquo;s <code>ModelError</code> and <code>NeedsKeyException</code> — using optional imports, so the tool degrades gracefully regardless of which backends are available.</p>
+</li>
+<li>
+<p><strong>HTTP status as a diagnostic taxonomy.</strong> 404 → model not found; run <code>ollama list</code> and select a model with <code>%llm --model</code>. 413 → context overflow. 429 → rate-limited; retry. 5xx → check the server logs. The HTTP status code is the closest thing a REST boundary has to a well-defined error code, and we use it as one.</p>
+</li>
+<li>
+<p><strong>A rendering hierarchy.</strong> <code>Display.error</code> is rendered in bold red in the terminal and verbatim in the trace log; <code>Display.note</code> is dimmed. Diagnostics that require action are visually distinct from contextual information.</p>
+</li>
+</ul>
+<p>One deliberate deviation from the textbook approach: the llm library signals a chain-limit breach with a bare <code>ValueError</code> — no dedicated exception type. An anchored string-prefix match is the tempting solution, but instead we match a stable semantic token (<code>chain limit</code>, case-insensitive and unanchored), which survives rewording and is unlikely to match a genuine <code>ValueError</code> from elsewhere. The proper fix — a dedicated exception — belongs upstream. The token match is the best defense available given the contract we don&rsquo;t control.</p>
+<h2 id="invariant-no-re-entrant-llm">
+  Invariant: no re-entrant <code>%llm</code>
+  <a class="heading-link" href="#invariant-no-re-entrant-llm">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The model can execute code — and that code can call <code>%llm</code>. Without a guard, this could lead to unbounded recursion and unbounded cost. The guard is deliberately boring:</p>
+<pre tabindex="0"><code>if self._busy:
+  raise UsageError(&#34;A %llm request is already in progress ...&#34;)
+self._busy = True
+try:
+  ...
+finally:
+  self._busy = False
+</code></pre><p>Three design choices are packed into this flag:</p>
+<ul>
+<li>
+<p><strong>Fail fast, at the boundary.</strong> Don&rsquo;t detect the problem deep inside the chain, after tokens have already been spent.</p>
+</li>
+<li>
+<p><code>UsageError</code><strong>, not </strong><code>RuntimeError</code><strong>.</strong> It&rsquo;s IPython&rsquo;s idiom for &ldquo;you used the command wrong,&rdquo; and IPython&rsquo;s traceback handler renders it as a clean one-line message — no stack dump for what is, essentially, a usage error.</p>
+</li>
+<li>
+<p><strong>A flag, not a lock.</strong> The REPL loop is single-threaded and synchronous. A single-flight flag is all the pattern requires; reaching for threading machinery would be ceremony without concurrency.</p>
+</li>
+</ul>
+<h2 id="model-facing-the-traceback-tail">
+  Model-facing: the traceback tail
+  <a class="heading-link" href="#model-facing-the-traceback-tail">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>A self-correcting loop — the ReAct-style observe→act cycle, the same general idea that CRAB, SWE-agent, and Reflexion rely on — is only as good as the failure observations it receives. Previously, a failed <code>execute_code</code> handed the model <code>Execution failed: ValueError: &lt;message&gt;</code>. That tells it what broke, but not where.</p>
+<p>Now the model gets the exception plus a bounded tail of the formatted traceback (2,000 characters), with the truncation made explicit:</p>
+<pre tabindex="0"><code>Execution failed: KeyError: &#39;user&#39;
+... (1423 characters of earlier frames omitted) ...
+File &#34;&lt;exec&gt;&#34;, line 4, in &lt;module&gt;
+  df.groupby(&#39;user&#39;)[&#39;balance&#39;].sum()
+KeyError: &#39;user&#39;
+</code></pre><p>Two decisions underpin this choice:</p>
+<ul>
+<li>
+<p><strong>Tail, not head.</strong> Fault-localizing information — file, line number, offending source line — is concentrated in the frames closest to the exception. The head frames mostly describe the call path into the code, including IPython&rsquo;s own execution machinery. Keeping the head would spend the context budget on noise.</p>
+</li>
+<li>
+<p><strong>Bounded, and honest about it.</strong> Unbounded tracebacks consume context windows; silent truncation makes the model reason about a transcript it never saw in its entirety. The omission marker preserves that transparency within the budget.</p>
+</li>
+</ul>
+<p>This is the same trick good tooling applies to search results and file reads — a bounded window with an explicit elision marker — applied to the observation channel of a self-repair loop. The goal is fewer correction rounds per task, not a prettier error.</p>
+<h2 id="conclusion">
+  Conclusion
+  <a class="heading-link" href="#conclusion">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>An agent operating in a live REPL has a different failure budget from one operating in a sandbox. It cannot treat the user&rsquo;s state as disposable, hide latency behind an asynchronous workflow, or afford to waste rounds on observations that don&rsquo;t help it recover.</p>
+<p>Error handling is therefore not an afterthought to agentic execution. It is part of the interface through which the human and the model share control. The better that interface communicates failure, the less costly it becomes to let the agent act — and the easier it is to trust it with the state you care about.</p>
+
+      </div>
+
+
+      <footer>
+        
+
+<section class="see-also">
+  
+    
+    
+    
+      <h3 id="see-also-in-ipyllm">
+        See also in ipyllm
+        <a class="heading-link" href="#see-also-in-ipyllm">
+          <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+          <span class="sr-only">Link to heading</span>
+        </a>
+      </h3>
+      <nav>
+        <ul>
+        
+        
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm_whats_new_since_040/">Making ipyllm a better coding companion</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm_040_release/">New ipyllm release 0.4.0</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/assisting_django_development/">ipyllm: fixing issues of your django apps much faster</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/new_ipyllm_version/">Bringing sessions to ipyllm</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm/">Supercharging IPython with ipyllm</a>
+            </li>
+          
+        
+        </ul>
+      </nav>
+    
+  
+</section>
+
+
+        
+        
+        
+        <div class="comments">
+    <script>
+  
+    let getTheme = window.localStorage && window.localStorage.getItem("colorscheme");
+  
+    getTheme = getTheme == null ? 'preferred_color_scheme' : getTheme;
+    
+    let s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.setAttribute('data-repo', 'juampatronics\/juampatronics.github.io');
+    s.setAttribute('data-repo-id', 'R_kgDOM9xmiw');
+    s.setAttribute('data-category', 'General');
+    s.setAttribute('data-category-id', 'DIC_kwDOM9xmi84DKP-d');
+    s.setAttribute('data-mapping', 'url');
+    s.setAttribute('data-term', '');
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', getTheme);
+    s.setAttribute('data-lang', 'en');
+    s.setAttribute('data-loading', 'lazy');
+    s.setAttribute('crossorigin', 'anonymous');
+    s.setAttribute('async', '');
+    document.querySelector('div.comments').innerHTML = '';
+    document.querySelector('div.comments').appendChild(s);
+  
+    </script>
+    </div>
+        
+        
+        
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+    2026
+     Juan Pablo de la Cruz Gutiérrez 
+    ·
+    
+      Licensed under GNU General Public License v3.0 or later
+    ·
+    
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
+  
+
+  
+
+  
+
+  
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8WK5L7HZS0"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8WK5L7HZS0');
+        }
+      </script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+
+</html>
