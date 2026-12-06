@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use LLM models from an IPython session">
+        <meta name="description" content="An agent cooperating with you within your IPython environment">
       
       
         <meta name="author" content="Juan Pablo de la Cruz Gutiérrez">
@@ -468,6 +468,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#logging-prompts-and-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging prompts and responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -612,6 +623,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#logging-prompts-and-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging prompts and responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -687,11 +709,17 @@ context through tools:</p>
   <code>detail='full'</code> (sample values, a head preview, or source code). NumPy
   arrays, pandas objects, PyTorch tensors and modules, matplotlib figures,
   scikit-learn estimators, and Python functions each get a tailored
-  description; the output never grows with the object's size.</li>
+  description; the output never grows with the object's size. For strings,
+  <code>detail='detail'</code> or <code>detail='full'</code> returns the text itself in bounded
+  windows paginated with <code>offset</code>/<code>max_chars</code>.</li>
 <li><code>get_history</code> reads recent inputs, or a requested IPython history range such
   as <code>1-5</code>.</li>
 <li><code>execute_code</code> runs code in the active shell, allowing it to use live objects
-  and display plots.</li>
+  and display plots. The cell's stdout/stderr and the value of its last
+  expression are returned to the model and shown with the code in the tool
+  result panel — bounded to 4,000 characters, head kept with the omitted
+  count when truncated. In debug mode (<code>--debug on</code>) the cell instead runs
+  uncaptured, with raw output straight on the terminal.</li>
 </ul>
 <p>For readability, the model's working is styled distinctly from its answer: its
 reasoning (thought) and the intermediate results of its tool calls are shown in
@@ -914,6 +942,27 @@ llm_magics.set_trace(StringIO())   # or a path: llm_magics.set_trace(&quot;diagn
 <p>The trace is written in append mode so a session's log accumulates across
 prompts. Stop it with <code>%llm --trace off</code>, or set a default with the
 <code>trace_file</code> key in <code>.ipyllmrc</code>.</p>
+<h2 id="logging-prompts-and-responses">Logging prompts and responses</h2>
+<p>For traceability and analysis, every prompt, model response, tool call, and
+the token usage of each round is logged by default to a SQLite database
+inside the project:</p>
+<pre><code>&lt;project root&gt;/.ipyllm/logs.db
+</code></pre>
+<p>The project root is the top level of the git repository containing the
+directory IPython was started in, so the log lives with the code it describes
+no matter where in the project you start IPython. The database uses the
+<code>llm</code> library's log format, so standard SQLite tooling (<code>sqlite-utils</code>,
+Datasette, plain SQL, ...) can query it.</p>
+<p>Show the active log location with:</p>
+<pre><code class="language-ipython">%llm --log-path
+# /home/juanpablo/projects/stock/.ipyllm/logs.db
+</code></pre>
+<p>Logging is on by default. Turn it off for a session, or persist the choice
+with the <code>log</code> key in <code>.ipyllmrc</code>:</p>
+<pre><code class="language-ipython">%llm --log off
+%llm --log on
+</code></pre>
+<p><code>%llm --config</code> reports the log database and its on/off state.</p>
 <h2 id="commands">Commands</h2>
 <table>
 <thead>
@@ -970,6 +1019,18 @@ prompts. Stop it with <code>%llm --trace off</code>, or set a default with the
 <tr>
 <td><code>%llm --chain-limit N</code></td>
 <td>Set the maximum model/tool rounds per prompt (default: <code>10</code>).</td>
+</tr>
+<tr>
+<td><code>%llm --log on</code></td>
+<td>Log prompts and responses to the project log database (the default).</td>
+</tr>
+<tr>
+<td><code>%llm --log off</code></td>
+<td>Stop logging prompts and responses.</td>
+</tr>
+<tr>
+<td><code>%llm --log-path</code></td>
+<td>Print the project log database path.</td>
 </tr>
 <tr>
 <td><code>%llm --config</code></td>
@@ -1058,6 +1119,7 @@ require_approval = on
 debug = off
 save_session = off
 trace_file = off
+log = on
 chain_limit = 10
 </code></pre>
 <p>Recognized keys (all optional):</p>
@@ -1094,6 +1156,11 @@ chain_limit = 10
 <td><code>trace_file</code></td>
 <td>Trace log for model output and tool calls, or none.</td>
 <td>a file path, <code>off</code>, or omit</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>Log prompts and responses to the project log database.</td>
+<td><code>on</code> / <code>off</code></td>
 </tr>
 <tr>
 <td><code>chain_limit</code></td>
