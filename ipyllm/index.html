@@ -406,6 +406,14 @@ sandboxed and can access files, the network, and session objects. Enable
 approval when you want to review code before execution; approval is not a
 security boundary.</p>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">There is a contained setup</p>
+<p>Run the session inside a <a href="https://docs.docker.com/ai/sandboxes/">Docker sandbox</a>
+and model-executed code is confined to an isolated microVM: the host
+filesystem beyond the workspace, the network, and your credentials stay
+out of its reach. See <a href="https://juampatronics.com/posts/sandboxing_ipyllm/">Sandboxing ipyllm</a>
+for the approach, its verification, and its limits.</p>
+</div>
 
 
 

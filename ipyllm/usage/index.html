@@ -765,7 +765,10 @@ the timeout in <code>ipython_config.py</code> with
 <code>c.IpyllmMagics.command_timeout = 60</code>.</p>
 <p>Only run commands you intended to execute. Command output may contain
 credentials, private paths, or other sensitive data; review it and your model
-provider's data handling before sending it.</p>
+provider's data handling before sending it. Running the session inside a
+Docker sandbox contains command execution on the machine, but not what its
+output sends to the provider; see
+<a href="https://juampatronics.com/posts/sandboxing_ipyllm/">Sandboxing ipyllm</a>.</p>
 <h2 id="diagnose-the-last-error">Diagnose the last error</h2>
 <p>When a cell raises an exception you don't need to rerun it for help.
 <code>%llm --last-error</code> captures the most recent traceback and asks the model to
@@ -812,7 +815,8 @@ variables, or run fix-and-retry experiments on the live objects before
 continuing.</p>
 <p>The usual caveats apply: embedded code is not sandboxed, and anything you ask
 the model to inspect or execute has the same permissions as the running
-process.</p>
+process. Running the script inside a Docker sandbox contains this; see
+<a href="https://juampatronics.com/posts/sandboxing_ipyllm/">Sandboxing ipyllm</a>.</p>
 <h2 id="use-agent-skills">Use Agent Skills</h2>
 <p><code>ipyllm</code> can load local <a href="https://agentskills.io/">Agent Skills</a> as task
 instructions. Each skill is a directory containing a <code>SKILL.md</code> with YAML
@@ -1105,6 +1109,18 @@ shell. The approval prompt requires the exact response <code>yes</code>.</p>
 or modify files, use the network, and change session objects. Approval is a
 review step, not a security boundary. Use trusted models/providers and do
 not expose secrets to a provider that should not receive them.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">There is a contained setup</p>
+<p>Run the IPython session itself inside a <a href="https://docs.docker.com/ai/sandboxes/">Docker
+sandbox</a>: ipyllm runs there
+unchanged as an ordinary pip package, while the microVM boundary, an
+egress allowlist, and host-side credential injection limit what
+model-executed code can reach on your machine, so approval becomes a
+review step with contained consequences. Setup steps, verification
+probes, and the limits (provider-bound data and a directly mounted
+workspace stay outside the containment) are documented in
+<a href="https://juampatronics.com/posts/sandboxing_ipyllm/">Sandboxing ipyllm</a>.</p>
 </div>
 <h2 id="configuration-file-ipyllmrc">Configuration file (<code>.ipyllmrc</code>)</h2>
 <p>The settings shown by <code>%llm --config</code> can be stored in a <code>.ipyllmrc</code> file. On
