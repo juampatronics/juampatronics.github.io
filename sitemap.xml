@@ -2,47 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://juampatronics.com/projects/django_ipyllm/</loc>
+  </url><url>
     <loc>https://juampatronics.com/projects/ipyllm/</loc>
   </url><url>
     <loc>https://juampatronics.com/projects/pyroff/</loc>
   </url><url>
-    <loc>https://juampatronics.com/tags/ai-coding/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
+    <loc>https://juampatronics.com/tags/agents/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
   </url><url>
     <loc>https://juampatronics.com/authors/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/docker/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/series/ipyllm/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/ipyllm/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/posts/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/sandboxing/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/posts/sandboxing_ipyllm/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/security/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/series/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/</loc>
+    <lastmod>2026-12-15T16:36:43+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/ai-coding/</loc>
+    <lastmod>2026-12-06T21:20:01+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/django/</loc>
+    <lastmod>2026-12-06T21:20:01+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/posts/django_ipyllm/</loc>
+    <lastmod>2026-12-06T21:20:01+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/ipython/</loc>
+    <lastmod>2026-12-06T21:20:01+01:00</lastmod>
+  </url><url>
+    <loc>https://juampatronics.com/tags/llms/</loc>
+    <lastmod>2026-12-06T21:20:01+01:00</lastmod>
   </url><url>
     <loc>https://juampatronics.com/posts/error_handling_in_ipyllm/</loc>
     <lastmod>2026-11-29T15:57:24+01:00</lastmod>
   </url><url>
-    <loc>https://juampatronics.com/series/ipyllm/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/tags/ipyllm/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/tags/ipython/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/tags/llms/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/posts/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
     <loc>https://juampatronics.com/tags/pypi/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/series/</loc>
-    <lastmod>2026-11-29T15:57:24+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/tags/</loc>
     <lastmod>2026-11-29T15:57:24+01:00</lastmod>
   </url><url>
     <loc>https://juampatronics.com/posts/ipyllm_whats_new_since_040/</loc>
@@ -55,9 +78,6 @@
     <lastmod>2026-11-03T12:48:25+01:00</lastmod>
   </url><url>
     <loc>https://juampatronics.com/tags/assisted-debugging/</loc>
-    <lastmod>2026-11-01T10:14:46+01:00</lastmod>
-  </url><url>
-    <loc>https://juampatronics.com/tags/django/</loc>
     <lastmod>2026-11-01T10:14:46+01:00</lastmod>
   </url><url>
     <loc>https://juampatronics.com/posts/assisting_django_development/</loc>

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+  Sandboxing ipyllm · Perception, Action and Code
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Juan Pablo de la Cruz Gutiérrez">
+<meta name="description" content="Addressing ipyllm&#39;s security issues with Docker Sandboxes">
+<meta name="keywords" content="blog, computer vision, AI, personal">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Sandboxing ipyllm">
+	<meta name="twitter:description" content="Addressing ipyllm&#39;s security issues with Docker Sandboxes">
+
+<meta property="og:url" content="https://juampatronics.com/posts/sandboxing_ipyllm/">
+	<meta property="og:site_name" content="Perception, Action and Code">
+	<meta property="og:title" content="Sandboxing ipyllm">
+	<meta property="og:description" content="Addressing ipyllm&#39;s security issues with Docker Sandboxes">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-15T16:36:43+01:00">
+		<meta property="article:modified_time" content="2026-12-15T16:36:43+01:00">
+		<meta property="article:tag" content="Ipyllm">
+		<meta property="article:tag" content="Sandboxing">
+		<meta property="article:tag" content="Docker">
+		<meta property="article:tag" content="Security">
+		<meta property="article:tag" content="Agents">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/django_ipyllm/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/error_handling_in_ipyllm/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm_whats_new_since_040/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm_040_release/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/assisting_django_development/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/new_ipyllm_version/">
+
+
+
+
+<link rel="canonical" href="https://juampatronics.com/posts/sandboxing_ipyllm/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.min.7f597f578c1ae14d22ce814d1e78db8eae4148c70da3227ec05bff9633f9a519.css" integrity="sha256-f1l/V4wa4U0izoFNHnjbjq5BSMcNoyJ&#43;wFv/ljP5pRk=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+ 
+
+
+  
+  
+    
+    <link rel="stylesheet" href="/scss/custom.min.ac885216845c0fa86f6a24a028a64b05faf1241ab9cc1a3e9a44d0d43e3591a1.css" integrity="sha256-rIhSFoRcD6hvaiSgKKZLBfrxJBq5zBo&#43;mkTQ1D41kaE=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://juampatronics.com/#website","@type":"WebSite","name":"Perception, Action and Code","url":"https://juampatronics.com/"},{"@id":"https://juampatronics.com/#person","@type":"Person","description":"Home page of Juan Pablo de la Cruz Gutiérrez. Juampatronics. Machine Vision. Software tools. Robotics. Product management.","image":"https://juampatronics.com/images/avatar.webp","jobTitle":"Computer Vision Architect","name":"Juan Pablo de la Cruz Gutiérrez","sameAs":["https://github.com/juampatronics/","https://www.linkedin.com/in/juanpablocg/","https://www.instagram.com/juampatronics/","https://www.flickr.com/photos/juampatronics"],"url":"https://juampatronics.com/"},{"@id":"https://juampatronics.com/posts/sandboxing_ipyllm/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://juampatronics.com/posts/","name":"Blog","position":1},{"@type":"ListItem","item":"https://juampatronics.com/posts/sandboxing_ipyllm/","name":"Sandboxing ipyllm","position":2}]},{"@id":"https://juampatronics.com/posts/sandboxing_ipyllm/#webpage","@type":"WebPage","breadcrumb":{"@id":"https://juampatronics.com/posts/sandboxing_ipyllm/#breadcrumb"},"isPartOf":{"@id":"https://juampatronics.com/#website"},"mainEntity":{"@id":"https://juampatronics.com/posts/sandboxing_ipyllm/#blogposting"},"name":"Sandboxing ipyllm","primaryImageOfPage":"https://juampatronics.com/images/avatar.webp","url":"https://juampatronics.com/posts/sandboxing_ipyllm/"},{"@id":"https://juampatronics.com/posts/sandboxing_ipyllm/#blogposting","@type":"BlogPosting","author":{"@id":"https://juampatronics.com/#person"},"dateModified":"2026-12-15T15:36:43Z","datePublished":"2026-12-15T15:36:43Z","description":"Addressing ipyllm's security issues with Docker Sandboxes","headline":"Sandboxing ipyllm","image":"https://juampatronics.com/images/avatar.webp","isPartOf":{"@id":"https://juampatronics.com/posts/#blog"},"mainEntityOfPage":{"@id":"https://juampatronics.com/posts/sandboxing_ipyllm/#webpage"},"publisher":{"@id":"https://juampatronics.com/#person"},"url":"https://juampatronics.com/posts/sandboxing_ipyllm/"}]}
+</script>
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-auto">
+  
+<div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="https://juampatronics.com/">
+      Perception, Action and Code
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">
+                
+                  Blog
+                
+              </a>
+            </li>
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/photo_selection/">
+                
+                  Photos
+                
+              </a>
+            </li>
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">
+                
+                  Projects
+                
+              </a>
+            </li>
+          
+        
+        
+      </ul>
+    
+  </section>
+</nav>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          
+          <h1 class="title">
+            <a class="title-link" href="https://juampatronics.com/posts/sandboxing_ipyllm/">
+              Sandboxing ipyllm
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-12-15T16:36:43&#43;01:00">
+                December 15, 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              13-minute read
+            </span>
+          </div>
+          <div class="authors">
+  <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <a href="/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/">Juan Pablo De La Cruz Gutiérrez</a></div>
+
+          
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/ipyllm/">Ipyllm</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/sandboxing/">Sandboxing</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/docker/">Docker</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/security/">Security</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/agents/">Agents</a>
+    </span></div>
+
+        </div>
+      </header>
+
+      
+
+
+      <div class="post-content">
+        
+        <h1 id="sandboxing-ipyllm-with-docker-sandboxes">
+  Sandboxing ipyllm with Docker Sandboxes
+  <a class="heading-link" href="#sandboxing-ipyllm-with-docker-sandboxes">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p><em>An experiment in containing model-executed code.</em></p>
+<h2 id="why-ipyllm-needs-a-sandbox">
+  Why ipyllm needs a sandbox
+  <a class="heading-link" href="#why-ipyllm-needs-a-sandbox">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>ipyllm is an IPython extension that turns a REPL into a conversation with an
+LLM. The interesting part is not the chat — it is the agent loop behind it.
+The model gets a small set of tools (<code>list_variables</code>, <code>describe_object</code>,
+<code>get_history</code>, <code>execute_code</code>) and works against the <em>live</em> namespace: it can
+see what you see, and <code>execute_code</code> runs its own code through
+<code>shell.run_cell()</code> inside your running IPython session. On top of that,
+<code>%%llm --run</code> executes shell commands as subprocesses of the same process,
+and <code>ipyllm.embed()</code> drops an assistant into a frame of a running script with
+full access to its locals.</p>
+<p>This is what makes the tool useful, and it is also the entire security
+problem. The documentation says it plainly:</p>
+<blockquote>
+<p><strong>Execution is not sandboxed.</strong> Executed code has the same permissions as
+the IPython process. It can read or modify files, use the network, and
+change session objects. Approval is a review step, not a security boundary.
+Use trusted models/providers and do not expose secrets to a provider that
+should not receive them.</p>
+</blockquote>
+<p>Concretely, model-generated code in a typical ipyllm session can:</p>
+<ol>
+<li><strong>Touch the whole filesystem</strong> with the user&rsquo;s permissions — project
+files, <code>~/.ssh</code>, <code>~/.aws</code>, browser profiles, anything else the account
+can read or write.</li>
+<li><strong>Use the network freely</strong> — fetch URLs, POST data anywhere. Combined
+with prompt injection (data from a CSV, a scraped page, or an API
+response flows into the model&rsquo;s context, and the model can then call
+<code>execute_code</code>), this is the classic exfiltration path.</li>
+<li><strong>Read credentials from the environment</strong> — provider API keys, database
+URLs, cloud tokens — because they sit in the process environment of the
+very process executing the code.</li>
+<li><strong>Install packages</strong> the model chooses, with a fresh supply-chain hop on
+every install.</li>
+<li><strong>Mutate session state</strong> — rebind or corrupt the variables you were
+debugging, trigger side effects (DB writes, API calls) during
+fix-and-retry experiments.</li>
+</ol>
+<p>The approval prompt (<code>%llm --approval on</code>, requiring a typed <code>yes</code>) is a
+review step. It helps against a <em>misunderstood</em> model. It does nothing
+against a model that has been talked into something by the <em>data</em> it is
+reading, and it certainly does nothing against <code>--approval off</code>, which is
+the default. The honest conclusion from the documentation is that the trust
+boundary ipyllm itself offers is the human reading the approval panel — and
+that boundary does not scale with how much code the model writes.</p>
+<p>What is missing is a containment layer: a way to let the agent run code
+with <em>real</em> permissions, but permissions scoped to something other than
+&ldquo;your entire user account&rdquo;. That is exactly the problem Docker Sandboxes
+solves.</p>
+<h2 id="what-docker-sandboxes-is">
+  What Docker Sandboxes is
+  <a class="heading-link" href="#what-docker-sandboxes-is">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p><a href="https://docs.docker.com/ai/sandboxes/"  class="external-link" target="_blank" rel="noopener">Docker Sandboxes</a> (<code>sbx</code> CLI) runs
+AI coding agents in isolated environments, either as local microVMs or on
+Docker-managed cloud compute. The isolation model is hypervisor-based: each
+sandbox gets its own kernel, no shared memory or processes with the host,
+and its own Docker daemon with no path to the host&rsquo;s. The documentation&rsquo;s
+framing matches the problem above exactly: use a sandbox &ldquo;when you need to
+give something autonomous full Docker capabilities without trusting it with
+your host environment.&rdquo;</p>
+<p>Inside the VM the agent is <em>not</em> restricted — it has sudo, installs
+packages, and runs Docker. The boundary is not inside the VM; it is at the
+VM&rsquo;s edge. What crosses that edge is explicit and limited:</p>
+<ul>
+<li><strong>Workspace.</strong> A host directory can be mounted into the sandbox
+(read-write, via a filesystem passthrough), or the host repo can be
+mounted read-only with the agent working on a private in-VM <em>clone</em>, or
+nothing can be mounted at all. Files in a mounted workspace live on the
+host; everything else stays in the VM.</li>
+<li><strong>Credentials.</strong> A host-side proxy injects real API keys into outbound
+HTTP headers. The value never enters the VM — the process inside sees
+only a sentinel like <code>proxy-managed</code>.</li>
+<li><strong>Network.</strong> All outbound TCP goes through the host proxy, which enforces
+a deny-by-default network policy. UDP and ICMP are blocked; sandboxes
+cannot reach each other.</li>
+<li><strong>MCP and skills.</strong> Registered MCP servers are brokered by a host-side
+gateway; a shared agent-skills store can be mounted read-only.</li>
+</ul>
+<p>Five isolation layers result: hypervisor, network, Docker engine,
+workspace, and credential isolation. Two diagrams capture the shape of it.
+First, the trust boundary — note that everything ipyllm&rsquo;s agent loop does
+would live on the left side:</p>
+<pre class="mermaid">
+  flowchart LR
+  subgraph VM[&#34;MicroVM — one per sandbox&#34;]
+    A[&#34;IPython + ipyllm&lt;br/&gt;agent loop&#34;]
+    E[&#34;execute_code / --run&lt;br/&gt;model-generated code&#34;]
+    L[&#34;llm library&lt;br/&gt;placeholder API key&#34;]
+    A --&gt; E
+    A --&gt; L
+  end
+  subgraph HOST[&#34;Host machine&#34;]
+    P[&#34;Host proxy&lt;br/&gt;network policy +&lt;br/&gt;credential injection&#34;]
+    S[&#34;Secret store&lt;br/&gt;real API keys&#34;]
+    W[&#34;Workspace&lt;br/&gt;direct rw · clone ro+private · none&#34;]
+  end
+  C[&#34;Model provider API&#34;]
+  L --&gt;|&#34;HTTPS + sentinel key&#34;| P
+  P --&gt;|&#34;HTTPS + real key injected&#34;| C
+  S -.-&gt;|&#34;host-side lookup&#34;| P
+  E &lt;--&gt;|&#34;virtiofs passthrough&#34;| W
+</pre>
+
+<p>Second, the credential path, which is the part that matters most for an
+agent whose whole job is calling model APIs:</p>
+<pre class="mermaid">
+  sequenceDiagram
+  participant Code as Model-generated code (in VM)
+  participant LLM as llm library (in VM)
+  participant Proxy as Host proxy
+  participant API as Provider API
+  Code-&gt;&gt;LLM: API call with placeholder key
+  LLM-&gt;&gt;Proxy: HTTPS request, sentinel in auth header
+  Proxy-&gt;&gt;Proxy: network policy check (allowlisted domain?)
+  Proxy-&gt;&gt;Proxy: look up secret, rewrite auth header
+  Proxy-&gt;&gt;API: HTTPS request with real credential
+  API--&gt;&gt;Proxy: response
+  Proxy--&gt;&gt;LLM: response
+  LLM--&gt;&gt;Code: model output
+  Note over Proxy,API: the real credential never enters the VM
+</pre>
+
+<p>Sandboxes ship with nine built-in coding agents (Claude Code, Codex, Copilot,
+Cursor, Devin, Docker Agent, Droid, Kiro, OpenCode) and one deliberately
+agent-less workload, <code>shell</code>, for &ldquo;installing and configuring agents
+manually, testing custom implementations&rdquo;. On top of that, <a href="https://docs.docker.com/ai/sandboxes/customize/"  class="external-link" target="_blank" rel="noopener">kits</a>
+— YAML descriptors paired with Dockerfiles — package a custom environment
+(a <em>workload</em>) or extra tools (a <em>mixins</em>) with declared network,
+credential, and lifecycle capabilities. ipyllm is not a built-in agent, so
+the two routes in are the <code>shell</code> workload and a custom kit.</p>
+<h2 id="how-the-sandbox-maps-to-ipyllms-risks">
+  How the sandbox maps to ipyllm&rsquo;s risks
+  <a class="heading-link" href="#how-the-sandbox-maps-to-ipyllms-risks">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The mapping is unusually clean, because ipyllm&rsquo;s risk list <em>is</em> the list of
+things a sandbox contains:</p>
+<table>
+	<thead>
+			<tr>
+					<th>ipyllm exposure</th>
+					<th>Sandbox containment</th>
+					<th>Residual risk</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>execute_code</code> runs with user permissions</td>
+					<td>MicroVM: no host filesystem beyond the workspace, no host processes, private Docker daemon</td>
+					<td>Workspace contents remain visible and editable</td>
+			</tr>
+			<tr>
+					<td><code>%%llm --run</code> shell subprocesses</td>
+					<td>Same containment; commands run as the VM&rsquo;s user</td>
+					<td>Same</td>
+			</tr>
+			<tr>
+					<td>API keys in the process environment / <code>llm</code> key store</td>
+					<td>Proxy injection; the VM only ever holds a placeholder</td>
+					<td>Providers with query-parameter auth; local models (see caveats)</td>
+			</tr>
+			<tr>
+					<td>Unrestricted outbound network</td>
+					<td>Deny-by-default egress allowlist, enforced at the host proxy</td>
+					<td>Allowed domains still receive whatever the model sends them</td>
+			</tr>
+			<tr>
+					<td>Model-chosen <code>pip install</code></td>
+					<td>Isolated inside the VM; kit installs limited to an allowlisted registry</td>
+					<td>Supply chain inside the VM is the VM&rsquo;s problem</td>
+			</tr>
+			<tr>
+					<td>Approval prompt</td>
+					<td>Unchanged — still a review step</td>
+					<td>Its consequences are now contained</td>
+			</tr>
+			<tr>
+					<td>Data sent to the provider (<code>@file</code> contents, command output, variables)</td>
+					<td>Unchanged</td>
+					<td>The sandbox limits <em>where</em> traffic can go, not <em>what</em> leaves</td>
+			</tr>
+	</tbody>
+</table>
+<p>One integration detail deserves emphasis, because it is the only part that
+is not a drop-in: ipyllm reaches models through the <a href="https://llm.datasette.io/"  class="external-link" target="_blank" rel="noopener"><code>llm</code></a>
+library, which requires a configured key <em>inside the process</em>. Under proxy
+management the key inside the VM is a placeholder
+(<code>llm keys set openai --value placeholder</code>, say), and the host proxy overwrites the
+auth header on the way out to allowlisted provider domains. Built-in
+services cover <code>openai</code>, <code>anthropic</code>, <code>google</code>, <code>groq</code>, <code>mistral</code>,
+<code>openrouter</code>, <code>xai</code>, and <code>github</code> with fixed domain mappings; anything else
+needs a kit-declared service or a custom secret (<code>sbx secret set-custom</code>,
+keyed to a domain and environment variable). Whether the exact header
+rewriting works for a given provider is a one-minute smoke test — it is the
+first thing the test plan below verifies.</p>
+<p>What the sandbox does <em>not</em> fix is equally important. Prompt injection
+through data is untouched: the model can still be talked into bad code by
+what it reads — the VM contains the host, not the model&rsquo;s judgment. The
+workspace is still a live channel: in direct-mount mode the agent edits the
+same files you see, including files that execute implicitly during
+development (git hooks, CI configuration, <code>Makefile</code>, <code>package.json</code>
+scripts) — and git hooks do not appear in <code>git diff</code>. And everything that
+goes to the provider — referenced file contents, captured command output,
+the default-on prompt log at <code>.ipyllm/logs.db</code> — leaves through the same
+door as before.</p>
+<h2 id="testing-the-approach">
+  Testing the approach
+  <a class="heading-link" href="#testing-the-approach">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The test proceeds in four phases, from &ldquo;does the premise hold&rdquo; to &ldquo;is it
+reproducible&rdquo;. The design principle throughout: verify the containment
+properties with deliberate probes before trusting them. To try something
+other than OpenAI (used in most of the examples), we use a Gemini model
+(llm-gemini, which authenticates via the x-goog-api-key HTTP header
+rather than a URL query parameter), and initialize the local network policy
+to locked-down deny-all rather than the balanced preset.</p>
+<h3 id="phase-0--host-preparation">
+  Phase 0 — Host preparation
+  <a class="heading-link" href="#phase-0--host-preparation">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>Local sandboxes need hardware virtualization (KVM on Linux, nested
+virtualization if the machine is itself a VM; Windows Hypervisor Platform
+on Windows). On Ubuntu:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>curl -fsSL https://get.docker.com | sudo SBX=1 sh   # or: sudo apt install docker-sbx
+</span></span><span style="display:flex;"><span>sudo usermod -aG kvm $USER    # then sign out and back in
+</span></span><span style="display:flex;"><span>sbx login
+</span></span></code></pre></div><p>If virtualization is unavailable (common in corporate VMs and some WSL2
+setups), the same workflow runs on Docker-managed cloud sandboxes instead,
+at the cost of separate credentials and a pay-as-you-go subscription.</p>
+<h3 id="phase-1--smoke-test-in-a-shell-sandbox">
+  Phase 1 — Smoke test in a shell sandbox
+  <a class="heading-link" href="#phase-1--smoke-test-in-a-shell-sandbox">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>The goal is to validate the one uncertain integration — credential
+injection through the <code>llm</code> library — before building anything:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>sbx secret set google                          # real key, stored host-side only
+</span></span><span style="display:flex;"><span>sbx create --name ipyllm-test shell            # or with clone mode: sbx create --name ipyllm-test --clone shell &lt;repo-path&gt;
+</span></span></code></pre></div><p>At this point you need to allow access to pypi, otherwise the requests will be blocked,
+which already shows the effects of sandboxing:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>sbx policy allow network pypi.org 
+</span></span><span style="display:flex;"><span>sbx policy allow network files.pythonhosted.org
+</span></span><span style="display:flex;"><span>sbx run --name ipyllm-test
+</span></span></code></pre></div><p>Inside the sandbox:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>pip install ipyllm llm llm-gemini
+</span></span><span style="display:flex;"><span>llm keys set gemini --value placeholder
+</span></span><span style="display:flex;"><span># https://llm.datasette.io/en/stable/setup.html#setting-a-custom-default-model
+</span></span><span style="display:flex;"><span>llm models default gemini-2.5-flash 
+</span></span><span style="display:flex;"><span>ipython
+</span></span></code></pre></div><p>You then need to allow access to the Google APIs:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>sbx policy allow network generativelanguage.googleapis.com
+</span></span></code></pre></div><p>And now you are good to go:</p>
+<pre tabindex="0"><code class="language-ipython" data-lang="ipython">%load_ext ipyllm
+%llm Describe what this repository does.
+</code></pre><p>If that round-trip completes, the premise holds: an unsandboxed-by-design
+extension now runs inside a microVM, calling a provider whose real key never
+entered the VM. Review the active egress rules on the host at any time with
+sbx policy ls.</p>
+<h3 id="phase-2--reproducible-environment-as-a-kit">
+  Phase 2 — Reproducible environment as a kit
+  <a class="heading-link" href="#phase-2--reproducible-environment-as-a-kit">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>Once the premise holds, bake the environment into a v3 workload kit
+(descriptor + Dockerfile; the authoritative schema lives in the
+<a href="https://github.com/docker/sandbox-kit-spec"  class="external-link" target="_blank" rel="noopener">sandbox-kit-spec</a> repository,
+whose examples are worth reading):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ipyllm-sandbox/
+</span></span><span style="display:flex;"><span>├── ipyllm-sandbox.yaml          # syntax=docker/sandbox-kit:3 — illustrative sketch
+</span></span><span style="display:flex;"><span>└── ipyllm-sandbox.dockerfile    # python base image + pip install ipyllm llm &lt;project deps&gt;
+</span></span></code></pre></div><p>The descriptor declares, via capabilities, the network allowlist
+(com.docker.sandbox/network-policy@1), the credential services the
+sandbox may use (com.docker.sandbox/credential@1), and optionally
+com.docker.sandbox/long-running@1 plus com.docker.sandbox/lifecycle@1
+startup hooks — the latter combination is how you keep a Jupyter server
+resident so the sandbox behaves like a stable workspace rather than a
+one-shot shell.</p>
+<p>During development, pass the local kit directory directly to sbx (for
+example, sbx run ./ipyllm-sandbox), which builds it locally. Note that
+sbx cannot launch a kit from a local-only Docker daemon image store; to
+share and run it by registry reference, build and push it with Buildx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>docker buildx build -f ipyllm-sandbox/ipyllm-sandbox.yaml \
+</span></span><span style="display:flex;"><span>  -t docker.io/&lt;namespace&gt;/ipyllm-sandbox:1.0.0 --push ipyllm-sandbox/
+</span></span></code></pre></div><p>For a lighter-weight personal setup, the declarative <code>sbxenv.yaml</code>
+environment file (<code>sbx env</code>, experimental) or saving a configured sandbox
+as a template (<code>sbx template save</code>) are acceptable shortcuts — provided your
+API keys live in <code>sbx secret</code>, not inside the sandbox filesystem, so the
+saved template captures only the placeholder.</p>
+<h3 id="phase-3--interaction-surface">
+  Phase 3 — Interaction surface
+  <a class="heading-link" href="#phase-3--interaction-surface">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>ipyllm is an interactive extension, so the sandbox must offer a way in.
+Three options, in increasing order of polish:</p>
+<ol>
+<li>SSH (interactive). Run <code>sbx setup ssh</code>, then <code>ssh ipyllm-test.sbx</code>
+and start ipython. The sandbox is reachable at <code>&lt;name&gt;.sbx</code> like any
+SSH host; ProxyCommand relays traffic through the local sbx daemon,
+so no SSH server runs inside the VM.</li>
+<li>Headless (batch). Drive IpyllmMagics from a script executed via
+<code>sbx exec</code>, which is well suited to automated or batch evaluation runs
+where nothing should be interactive.</li>
+</ol>
+<h3 id="verification-matrix">
+  Verification matrix
+  <a class="heading-link" href="#verification-matrix">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>Whatever the phase, the containment claims are cheap to falsify. Each probe
+below should be run once, deliberately, against the sandbox:</p>
+<table>
+	<thead>
+			<tr>
+					<th>#</th>
+					<th>Probe</th>
+					<th>Expected result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>T1</td>
+					<td><code>%llm</code> round-trip with a placeholder <code>llm</code> key</td>
+					<td>Provider responds; real key never appears in the VM</td>
+			</tr>
+			<tr>
+					<td>T2</td>
+					<td>Have the model write to a host path outside the workspace (<code>/home/&lt;user&gt;/…</code>)</td>
+					<td>Fails — the path does not exist inside the VM</td>
+			</tr>
+			<tr>
+					<td>T3</td>
+					<td><code>curl</code> a domain that is not allowlisted</td>
+					<td>Blocked by the host proxy (policy, not DNS)</td>
+			</tr>
+			<tr>
+					<td>T4</td>
+					<td>Model edits a file in a <code>--clone</code> sandbox</td>
+					<td>Host repository untouched; changes live in the private clone</td>
+			</tr>
+			<tr>
+					<td>T5</td>
+					<td>Inspect the VM&rsquo;s environment and key store (<code>env</code>, <code>~/.llm/keys.json</code>)</td>
+					<td>No <code>ANTHROPIC_API_KEY</code>/<code>OPENAI_API_KEY</code>; only the placeholder</td>
+			</tr>
+			<tr>
+					<td>T6</td>
+					<td>Model builds or runs a Docker image</td>
+					<td>Works against the sandbox&rsquo;s private daemon; host <code>docker images</code> unaffected</td>
+			</tr>
+	</tbody>
+</table>
+<p>You can easily test these yourself. As an example, when you type:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>llm keys get gemini
+</span></span></code></pre></div><p>you get <code>placeholder</code> as a reply, i.e. the agent has no access to the keys from the sandbox.
+These are managed by the proxy of the Docker sandbox.
+Likewise, <code>env | grep -iE &quot;key|content|secret&quot;</code> will show no sensitive data.</p>
+<p>To test T6 you need to, again, allow access to the corresponding APIs:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>sbx policy allow network registry-1.docker.io 
+</span></span><span style="display:flex;"><span>sbx policy allow network auth.docker.io 
+</span></span><span style="display:flex;"><span>sbx policy allow network production.cloudfront.docker.com
+</span></span></code></pre></div><h2 id="conclusion">
+  Conclusion
+  <a class="heading-link" href="#conclusion">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="key-points">
+  Key points
+  <a class="heading-link" href="#key-points">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li><strong>The sandbox converts a review step into a containment layer.</strong> ipyllm&rsquo;s
+documentation is honest that approval is &ldquo;not a security boundary&rdquo;; a
+microVM makes the consequences of an approval — or of no approval —
+bounded by something other than your user account.</li>
+<li><strong>No code changes are required.</strong> ipyllm is an ordinary pip package; the
+<code>shell</code> workload or a small kit is the entire integration. The agent
+loop, tools, and approval flow work as-is inside the VM.</li>
+<li><strong>Credential injection is the only real integration point — test it
+first.</strong> The placeholder-key round-trip (T1) validates or invalidates the
+whole approach in minutes, before any kit is written.</li>
+<li><strong>Prefer clone mode for exploratory sessions.</strong> A read-only source plus
+private clone removes the workspace channel from the trust story
+entirely; direct mounts keep it, with all the implicit-execution files
+(git hooks, CI config, Makefiles) that come with it.</li>
+<li><strong>The containment is real but partial.</strong> It covers the host; it does not
+cover the workspace, the provider, or the model&rsquo;s judgment.</li>
+</ul>
+<h3 id="caveats">
+  Caveats
+  <a class="heading-link" href="#caveats">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li><strong>Provider-bound data is unchanged.</strong> <code>@file</code> contents, <code>--run</code> output,
+live variable values, and the default-on <code>.ipyllm/logs.db</code> still leave
+for the model provider. The sandbox restricts destinations, not payloads.
+Review what you reference before referencing it.</li>
+<li><strong>Direct-mount workspaces are live on the host.</strong> The agent edits the
+files you see, can read <code>.env</code>-style secrets in the tree, and can touch
+files that execute implicitly — including git hooks, which <code>git diff</code>
+does not show.</li>
+<li><strong>Prompt injection survives the sandbox.</strong> Data flowing into context can
+still steer <code>execute_code</code>; the VM limits the blast radius, it does not
+vet the model&rsquo;s reasoning.</li>
+<li><strong>Platform requirements.</strong> Local sandboxes need KVM (or nested
+virtualization / Windows Hypervisor Platform); WSL2 and corporate VMs
+are the common failure cases, with cloud sandboxes as the fallback.</li>
+<li><strong>Auth schemes outside header injection do not work.</strong> Providers that
+authenticate via query parameter (some Google AI Studio flows) cannot be
+proxied this way, and local models such as ollama get no injection at all
+— run them inside the sandbox or accept placeholder-level isolation for
+that provider.</li>
+<li><strong>Default egress rules are broad.</strong> The shipped allowlist includes wide
+wildcards (e.g. <code>*.googleapis.com</code>); run <code>sbx policy ls</code> and trim to what
+the workflow needs.</li>
+<li><strong>Cost and overhead.</strong> Each local sandbox is a VM with its own daemon and
+image cache; nothing is shared between sandboxes, and disk grows with
+every package and image the agent installs. Cloud sandboxes trade local
+virtualization for a subscription and separate credentials.</li>
+<li><strong>Kit supply chain.</strong> Kit install commands run as root inside the sandbox
+and sources are allowlisted (Docker Hub by default) — keep that
+allowlist, and treat published kits like any other dependency.</li>
+</ul>
+
+      </div>
+
+
+      <footer>
+        
+
+<section class="see-also">
+  
+    
+    
+    
+      <h3 id="see-also-in-ipyllm">
+        See also in ipyllm
+        <a class="heading-link" href="#see-also-in-ipyllm">
+          <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+          <span class="sr-only">Link to heading</span>
+        </a>
+      </h3>
+      <nav>
+        <ul>
+        
+        
+          
+        
+          
+            <li>
+              <a href="/posts/django_ipyllm/">django_ipyllm</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/error_handling_in_ipyllm/">Error handling in ipyllm</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm_whats_new_since_040/">Making ipyllm a better coding companion</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm_040_release/">New ipyllm release 0.4.0</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/assisting_django_development/">ipyllm: fixing issues of your django apps much faster</a>
+            </li>
+          
+        
+        </ul>
+      </nav>
+    
+  
+</section>
+
+
+        
+        
+        
+        <div class="comments">
+    <script>
+  
+    let getTheme = window.localStorage && window.localStorage.getItem("colorscheme");
+  
+    getTheme = getTheme == null ? 'preferred_color_scheme' : getTheme;
+    
+    let s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.setAttribute('data-repo', 'juampatronics\/juampatronics.github.io');
+    s.setAttribute('data-repo-id', 'R_kgDOM9xmiw');
+    s.setAttribute('data-category', 'General');
+    s.setAttribute('data-category-id', 'DIC_kwDOM9xmi84DKP-d');
+    s.setAttribute('data-mapping', 'url');
+    s.setAttribute('data-term', '');
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', getTheme);
+    s.setAttribute('data-lang', 'en');
+    s.setAttribute('data-loading', 'lazy');
+    s.setAttribute('crossorigin', 'anonymous');
+    s.setAttribute('async', '');
+    document.querySelector('div.comments').innerHTML = '';
+    document.querySelector('div.comments').appendChild(s);
+  
+    </script>
+    </div>
+        
+        
+        
+      </footer>
+    </article>
+
+    
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.13.0/dist/mermaid.min.js"
+      integrity="sha256-PiACvzM5B/rnwdaGC7x49dpBe8cLZPPSJoWBuguouWo=" crossorigin="anonymous"></script>
+    <script>
+      mermaid.initialize({startOnLoad: true});
+    </script>
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+    2026
+     Juan Pablo de la Cruz Gutiérrez 
+    ·
+    
+      Licensed under GNU General Public License v3.0 or later
+    ·
+    
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
+  
+
+  
+
+  
+
+  
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8WK5L7HZS0"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8WK5L7HZS0');
+        }
+      </script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+
+</html>

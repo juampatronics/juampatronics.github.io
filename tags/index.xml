@@ -10,34 +10,69 @@
 		
 		
 		
-			<lastBuildDate>Sun, 29 Nov 2026 15:57:24 +0100</lastBuildDate>
+			<lastBuildDate>Tue, 15 Dec 2026 16:36:43 +0100</lastBuildDate>
 		
 			<atom:link href="https://juampatronics.com/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>AI Coding</title>
-				<link>https://juampatronics.com/tags/ai-coding/</link>
-				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
-				<guid>https://juampatronics.com/tags/ai-coding/</guid>
+				<title>Agents</title>
+				<link>https://juampatronics.com/tags/agents/</link>
+				<pubDate>Tue, 15 Dec 2026 16:36:43 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/agents/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Docker</title>
+				<link>https://juampatronics.com/tags/docker/</link>
+				<pubDate>Tue, 15 Dec 2026 16:36:43 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/docker/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Ipyllm</title>
 				<link>https://juampatronics.com/tags/ipyllm/</link>
-				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<pubDate>Tue, 15 Dec 2026 16:36:43 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/ipyllm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Sandboxing</title>
+				<link>https://juampatronics.com/tags/sandboxing/</link>
+				<pubDate>Tue, 15 Dec 2026 16:36:43 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/sandboxing/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Security</title>
+				<link>https://juampatronics.com/tags/security/</link>
+				<pubDate>Tue, 15 Dec 2026 16:36:43 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/security/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AI Coding</title>
+				<link>https://juampatronics.com/tags/ai-coding/</link>
+				<pubDate>Sun, 06 Dec 2026 21:20:01 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/ai-coding/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Django</title>
+				<link>https://juampatronics.com/tags/django/</link>
+				<pubDate>Sun, 06 Dec 2026 21:20:01 +0100</pubDate>
+				<guid>https://juampatronics.com/tags/django/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Ipython</title>
 				<link>https://juampatronics.com/tags/ipython/</link>
-				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<pubDate>Sun, 06 Dec 2026 21:20:01 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/ipython/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>LLMs</title>
 				<link>https://juampatronics.com/tags/llms/</link>
-				<pubDate>Sun, 29 Nov 2026 15:57:24 +0100</pubDate>
+				<pubDate>Sun, 06 Dec 2026 21:20:01 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/llms/</guid>
 				<description></description>
 			</item>
@@ -60,13 +95,6 @@
 				<link>https://juampatronics.com/tags/assisted-debugging/</link>
 				<pubDate>Sun, 01 Nov 2026 10:14:46 +0100</pubDate>
 				<guid>https://juampatronics.com/tags/assisted-debugging/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Django</title>
-				<link>https://juampatronics.com/tags/django/</link>
-				<pubDate>Sun, 01 Nov 2026 10:14:46 +0100</pubDate>
-				<guid>https://juampatronics.com/tags/django/</guid>
 				<description></description>
 			</item>
 			<item>

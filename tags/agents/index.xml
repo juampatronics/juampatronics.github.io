@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Agents on Perception, Action and Code</title>
+		<link>https://juampatronics.com/tags/agents/</link>
+		<description>Recent content in Agents on Perception, Action and Code</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 15 Dec 2026 16:36:43 +0100</lastBuildDate>
+		
+			<atom:link href="https://juampatronics.com/tags/agents/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Sandboxing ipyllm</title>
+				<link>https://juampatronics.com/posts/sandboxing_ipyllm/</link>
+				<pubDate>Tue, 15 Dec 2026 16:36:43 +0100</pubDate>
+				<guid>https://juampatronics.com/posts/sandboxing_ipyllm/</guid>
+				<description>&lt;h1 id=&#34;sandboxing-ipyllm-with-docker-sandboxes&#34;&gt;&#xA;  Sandboxing ipyllm with Docker Sandboxes&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#sandboxing-ipyllm-with-docker-sandboxes&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;&lt;em&gt;An experiment in containing model-executed code.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-ipyllm-needs-a-sandbox&#34;&gt;&#xA;  Why ipyllm needs a sandbox&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#why-ipyllm-needs-a-sandbox&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;ipyllm is an IPython extension that turns a REPL into a conversation with an&#xA;LLM. The interesting part is not the chat — it is the agent loop behind it.&#xA;The model gets a small set of tools (&lt;code&gt;list_variables&lt;/code&gt;, &lt;code&gt;describe_object&lt;/code&gt;,&#xA;&lt;code&gt;get_history&lt;/code&gt;, &lt;code&gt;execute_code&lt;/code&gt;) and works against the &lt;em&gt;live&lt;/em&gt; namespace: it can&#xA;see what you see, and &lt;code&gt;execute_code&lt;/code&gt; runs its own code through&#xA;&lt;code&gt;shell.run_cell()&lt;/code&gt; inside your running IPython session. On top of that,&#xA;&lt;code&gt;%%llm --run&lt;/code&gt; executes shell commands as subprocesses of the same process,&#xA;and &lt;code&gt;ipyllm.embed()&lt;/code&gt; drops an assistant into a frame of a running script with&#xA;full access to its locals.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

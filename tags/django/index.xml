@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Sun, 01 Nov 2026 10:14:46 +0100</lastBuildDate>
+			<lastBuildDate>Sun, 06 Dec 2026 21:20:01 +0100</lastBuildDate>
 		
 			<atom:link href="https://juampatronics.com/tags/django/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>django_ipyllm</title>
+				<link>https://juampatronics.com/posts/django_ipyllm/</link>
+				<pubDate>Sun, 06 Dec 2026 21:20:01 +0100</pubDate>
+				<guid>https://juampatronics.com/posts/django_ipyllm/</guid>
+				<description>&lt;h1 id=&#34;django-ipyllm-put-an-llm-in-the-room-when-django-breaks&#34;&gt;&#xA;  django-ipyllm: put an LLM in the room when Django breaks&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#django-ipyllm-put-an-llm-in-the-room-when-django-breaks&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;&lt;strong&gt;tl;dr:&lt;/strong&gt; a small Django app that drops you into a live&#xA;IPython session — with an LLM extension preloaded — exactly when something&#xA;breaks: an unhandled view exception in development, a failed test run, or on&#xA;demand in the shell.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-problem-it-solves&#34;&gt;&#xA;  The problem it solves&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#the-problem-it-solves&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;If you&amp;rsquo;ve debugged a Django app for more than a week, you know the drill:&#xA;an exception fires, you copy the traceback (and maybe some surrounding code)&#xA;into a chat window, paste it at an LLM, and hope the model can figure it out&#xA;from the text. What gets lost along the way is the live state: the actual&#xA;&lt;code&gt;request&lt;/code&gt; object, the objects in scope, the SQL that ran, the exact&#xA;traceback — all flattened into plain text and handed to a chatbot that can&amp;rsquo;t&#xA;see your database or your session.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>ipyllm: fixing issues of your django apps much faster</title>
 				<link>https://juampatronics.com/posts/assisting_django_development/</link>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+  django_ipyllm · Perception, Action and Code
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Juan Pablo de la Cruz Gutiérrez">
+<meta name="description" content="Run an agent within your Django dev environment">
+<meta name="keywords" content="blog, computer vision, AI, personal">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="django_ipyllm">
+	<meta name="twitter:description" content="Run an agent within your Django dev environment">
+
+<meta property="og:url" content="https://juampatronics.com/posts/django_ipyllm/">
+	<meta property="og:site_name" content="Perception, Action and Code">
+	<meta property="og:title" content="django_ipyllm">
+	<meta property="og:description" content="Run an agent within your Django dev environment">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-06T21:20:01+01:00">
+		<meta property="article:modified_time" content="2026-12-06T21:20:01+01:00">
+		<meta property="article:tag" content="Ipython">
+		<meta property="article:tag" content="LLMs">
+		<meta property="article:tag" content="Ipyllm">
+		<meta property="article:tag" content="Django">
+		<meta property="article:tag" content="AI Coding">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/sandboxing_ipyllm/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/error_handling_in_ipyllm/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm_whats_new_since_040/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/ipyllm_040_release/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/assisting_django_development/">
+			<meta property="og:see_also" content="https://juampatronics.com/posts/new_ipyllm_version/">
+
+
+
+
+<link rel="canonical" href="https://juampatronics.com/posts/django_ipyllm/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.min.7f597f578c1ae14d22ce814d1e78db8eae4148c70da3227ec05bff9633f9a519.css" integrity="sha256-f1l/V4wa4U0izoFNHnjbjq5BSMcNoyJ&#43;wFv/ljP5pRk=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+ 
+
+
+  
+  
+    
+    <link rel="stylesheet" href="/scss/custom.min.ac885216845c0fa86f6a24a028a64b05faf1241ab9cc1a3e9a44d0d43e3591a1.css" integrity="sha256-rIhSFoRcD6hvaiSgKKZLBfrxJBq5zBo&#43;mkTQ1D41kaE=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://juampatronics.com/#website","@type":"WebSite","name":"Perception, Action and Code","url":"https://juampatronics.com/"},{"@id":"https://juampatronics.com/#person","@type":"Person","description":"Home page of Juan Pablo de la Cruz Gutiérrez. Juampatronics. Machine Vision. Software tools. Robotics. Product management.","image":"https://juampatronics.com/images/avatar.webp","jobTitle":"Computer Vision Architect","name":"Juan Pablo de la Cruz Gutiérrez","sameAs":["https://github.com/juampatronics/","https://www.linkedin.com/in/juanpablocg/","https://www.instagram.com/juampatronics/","https://www.flickr.com/photos/juampatronics"],"url":"https://juampatronics.com/"},{"@id":"https://juampatronics.com/posts/django_ipyllm/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://juampatronics.com/posts/","name":"Blog","position":1},{"@type":"ListItem","item":"https://juampatronics.com/posts/django_ipyllm/","name":"django_ipyllm","position":2}]},{"@id":"https://juampatronics.com/posts/django_ipyllm/#webpage","@type":"WebPage","breadcrumb":{"@id":"https://juampatronics.com/posts/django_ipyllm/#breadcrumb"},"isPartOf":{"@id":"https://juampatronics.com/#website"},"mainEntity":{"@id":"https://juampatronics.com/posts/django_ipyllm/#blogposting"},"name":"django_ipyllm","primaryImageOfPage":"https://juampatronics.com/images/avatar.webp","url":"https://juampatronics.com/posts/django_ipyllm/"},{"@id":"https://juampatronics.com/posts/django_ipyllm/#blogposting","@type":"BlogPosting","author":{"@id":"https://juampatronics.com/#person"},"dateModified":"2026-12-06T20:20:01Z","datePublished":"2026-12-06T20:20:01Z","description":"Run an agent within your Django dev environment","headline":"django_ipyllm","image":"https://juampatronics.com/images/avatar.webp","isPartOf":{"@id":"https://juampatronics.com/posts/#blog"},"mainEntityOfPage":{"@id":"https://juampatronics.com/posts/django_ipyllm/#webpage"},"publisher":{"@id":"https://juampatronics.com/#person"},"url":"https://juampatronics.com/posts/django_ipyllm/"}]}
+</script>
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-auto">
+  
+<div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="https://juampatronics.com/">
+      Perception, Action and Code
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">
+                
+                  Blog
+                
+              </a>
+            </li>
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/photo_selection/">
+                
+                  Photos
+                
+              </a>
+            </li>
+          
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">
+                
+                  Projects
+                
+              </a>
+            </li>
+          
+        
+        
+      </ul>
+    
+  </section>
+</nav>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          
+          <h1 class="title">
+            <a class="title-link" href="https://juampatronics.com/posts/django_ipyllm/">
+              django_ipyllm
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-12-06T21:20:01&#43;01:00">
+                December 6, 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              5-minute read
+            </span>
+          </div>
+          <div class="authors">
+  <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <a href="/authors/juan-pablo-de-la-cruz-guti%C3%A9rrez/">Juan Pablo De La Cruz Gutiérrez</a></div>
+
+          
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/ipython/">Ipython</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/llms/">LLMs</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/ipyllm/">Ipyllm</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/django/">Django</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/ai-coding/">AI Coding</a>
+    </span></div>
+
+        </div>
+      </header>
+
+      
+
+
+      <div class="post-content">
+        
+        <h1 id="django-ipyllm-put-an-llm-in-the-room-when-django-breaks">
+  django-ipyllm: put an LLM in the room when Django breaks
+  <a class="heading-link" href="#django-ipyllm-put-an-llm-in-the-room-when-django-breaks">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p><strong>tl;dr:</strong> a small Django app that drops you into a live
+IPython session — with an LLM extension preloaded — exactly when something
+breaks: an unhandled view exception in development, a failed test run, or on
+demand in the shell.</p>
+<h2 id="the-problem-it-solves">
+  The problem it solves
+  <a class="heading-link" href="#the-problem-it-solves">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>If you&rsquo;ve debugged a Django app for more than a week, you know the drill:
+an exception fires, you copy the traceback (and maybe some surrounding code)
+into a chat window, paste it at an LLM, and hope the model can figure it out
+from the text. What gets lost along the way is the live state: the actual
+<code>request</code> object, the objects in scope, the SQL that ran, the exact
+traceback — all flattened into plain text and handed to a chatbot that can&rsquo;t
+see your database or your session.</p>
+<p><a href="https://pypi.org/project/django-ipyllm/"  class="external-link" target="_blank" rel="noopener">django-ipyllm</a> keeps the debugging session live and puts the model next to it. It&rsquo;s built on <a href="https://github.com/juampatronics/ipyllm"  class="external-link" target="_blank" rel="noopener">ipyllm</a> — an IPython extension for talking to LLMs from the REPL, on top of Simon Willison&rsquo;s <a href="https://llm.datasette.io/"  class="external-link" target="_blank" rel="noopener">llm</a> CLI, by the same author — and wires it into three places in a Django project.</p>
+<h2 id="what-you-get">
+  What you get
+  <a class="heading-link" href="#what-you-get">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="1-a-debugger-that-opens-itself-on-exceptions">
+  1. A debugger that opens itself on exceptions
+  <a class="heading-link" href="#1-a-debugger-that-opens-itself-on-exceptions">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>Add the middleware, run <code>manage.py runserver</code>, and hit a view that raises.
+With <code>DEBUG=True</code>, your terminal drops into a blocking IPython session with
+<code>request</code>, <code>exception</code>, and the full traceback (<code>tb_text</code>) in the namespace:</p>
+<pre tabindex="0"><code class="language-ipython" data-lang="ipython">In [1]: exception          # the raised exception
+In [2]: request.META       # the request that raised
+In [3]: %llm why did this fail and how should I fix it?
+</code></pre><p>The request blocks until you exit (<code>exit()</code> or Ctrl-D), and the normal 500
+response follows. You can inspect live objects — querysets, session data,
+whatever — and ask the model about the failure in front of you, with the
+context already loaded in the session.</p>
+<h3 id="2-a-shell-with-the-llm-preloaded">
+  2. A shell with the LLM preloaded
+  <a class="heading-link" href="#2-a-shell-with-the-llm-preloaded">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>It ships a replacement for <code>manage.py shell</code> that starts IPython with the
+ipyllm extension loaded on top of Django&rsquo;s usual shell namespace:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>python manage.py shell
+</span></span><span style="display:flex;"><span>In [1]: %llm explain the models in this project
+</span></span></code></pre></div><h3 id="3-a-test-runner-that-stops-on-red">
+  3. A test runner that stops on red
+  <a class="heading-link" href="#3-a-test-runner-that-stops-on-red">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>Opt in with <code>TEST_RUNNER = &quot;django_ipyllm.test_runner.IpyllmTestRunner&quot;</code>.
+When the run fails, you land in IPython with <code>failures</code> (test, traceback, and
+SQL log where available) and <code>tb_text</code> in the namespace. The exit status is
+passed through unchanged.</p>
+<h2 id="how-it-compares">
+  How it compares
+  <a class="heading-link" href="#how-it-compares">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Tool</th>
+					<th>What it gives you</th>
+					<th>django-ipyllm&rsquo;s angle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Django&rsquo;s technical 500 page (<code>DEBUG=True</code>)</td>
+					<td>The traceback rendered in the browser</td>
+					<td>A live terminal session at the moment of failure, with the LLM extension preloaded</td>
+			</tr>
+			<tr>
+					<td><code>pdb</code> / <code>ipdb</code></td>
+					<td>Line-by-line stepping through code</td>
+					<td>Full IPython at the failure (stepping still possible), plus <code>%llm</code> for conversational debugging with live context</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/django-debug-toolbar/django-debug-toolbar"  class="external-link" target="_blank" rel="noopener">django-debug-toolbar</a></td>
+					<td>An in-browser toolbar: SQL queries, headers, signals, and more, while you browse</td>
+					<td>A terminal-side session triggered <em>by</em> failures, where you can talk to a model about what you see</td>
+			</tr>
+			<tr>
+					<td>django-extensions&rsquo; <code>shell_plus</code></td>
+					<td>A richer shell with models auto-imported</td>
+					<td>Django&rsquo;s default shell namespace plus ipyllm preloaded</td>
+			</tr>
+			<tr>
+					<td>Copy-paste into ChatGPT / Copilot</td>
+					<td>Manual, text-only; live context is lost</td>
+					<td>The model is called from inside the session where the failure happened, using your own <code>llm</code> provider and keys</td>
+			</tr>
+			<tr>
+					<td>Sentry &amp; friends</td>
+					<td>Error tracking and monitoring, aimed at production</td>
+					<td>Development-time only: the middleware requires <code>DEBUG=True</code>, and the shell/test runner need a TTY</td>
+			</tr>
+	</tbody>
+</table>
+<p>None of these are mutually exclusive — django-ipyllm is a workflow layer, not
+a replacement for a profiler, a toolbar, or a monitoring service. What it
+adds is the missing link: the failure&rsquo;s live context, and a model that can
+answer questions about it, in the same terminal where you&rsquo;d debug anyway.</p>
+<h2 id="know-before-you-install-the-honest-caveats">
+  Know before you install (the honest caveats)
+  <a class="heading-link" href="#know-before-you-install-the-honest-caveats">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>All of these are documented behaviors, not bugs:</p>
+<ul>
+<li><strong>Blocking by design.</strong> The serving thread waits until the session exits,
+and only one session runs at a time — concurrent exceptions are logged and
+skipped.</li>
+<li><strong>Needs a terminal.</strong> No TTY, no session: non-interactive servers skip the
+shell, and the test runner is skipped without one (so: not in CI, and not
+with <code>--parallel</code>).</li>
+<li><strong>Development only.</strong> The middleware requires <code>DEBUG=True</code>; otherwise Django
+drops it at startup (<code>MiddlewareNotUsed</code>). Only <em>unhandled</em> view exceptions
+trigger it — 4xx responses like <code>Http404</code> are converted before
+<code>process_exception</code> runs.</li>
+<li><strong>Async views:</strong> the embedded shell is synchronous and blocks the event
+loop.</li>
+<li><code>manage.py shell -i python</code> / <code>-i bpython</code> don&rsquo;t load ipyllm (no extension
+support in those interfaces).</li>
+<li><strong>Requirements:</strong> Python ≥ 3.11, Django ≥ 5.2, ipyllm ≥ 0.8.2, and a
+configured <code>llm</code> setup for actual model calls (<code>llm models default MODEL</code>,
+<code>llm keys set PROVIDER</code>).</li>
+</ul>
+<p>There&rsquo;s also a kill switch: <code>IPYLLM_DEBUG = False</code> disables the middleware
+while keeping it installed.</p>
+<h2 id="install">
+  Install
+  <a class="heading-link" href="#install">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>uv add django-ipyllm   # or: pip install django-ipyllm
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>INSTALLED_APPS <span style="color:#f92672">=</span> [<span style="color:#f92672">...</span>, <span style="color:#e6db74">&#34;django_ipyllm&#34;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>MIDDLEWARE <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># First, so it sees every unhandled view exception.</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;django_ipyllm.middleware.IpyllmDebugMiddleware&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">...</span>,
+</span></span><span style="display:flex;"><span>]
+</span></span></code></pre></div><h2 id="who-its-for">
+  Who it&rsquo;s for
+  <a class="heading-link" href="#who-its-for">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Django developers who already live in the terminal and want the two halves of
+modern debugging in one place: live introspection (IPython) and a model that
+can talk back (ipyllm/<code>llm</code>) — without the copy-paste ritual. It&rsquo;s deliberately
+small: one middleware, one test runner, one shell command.</p>
+
+      </div>
+
+
+      <footer>
+        
+
+<section class="see-also">
+  
+    
+    
+    
+      <h3 id="see-also-in-ipyllm">
+        See also in ipyllm
+        <a class="heading-link" href="#see-also-in-ipyllm">
+          <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+          <span class="sr-only">Link to heading</span>
+        </a>
+      </h3>
+      <nav>
+        <ul>
+        
+        
+          
+            <li>
+              <a href="/posts/sandboxing_ipyllm/">Sandboxing ipyllm</a>
+            </li>
+          
+        
+          
+        
+          
+            <li>
+              <a href="/posts/error_handling_in_ipyllm/">Error handling in ipyllm</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm_whats_new_since_040/">Making ipyllm a better coding companion</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/ipyllm_040_release/">New ipyllm release 0.4.0</a>
+            </li>
+          
+        
+          
+            <li>
+              <a href="/posts/assisting_django_development/">ipyllm: fixing issues of your django apps much faster</a>
+            </li>
+          
+        
+        </ul>
+      </nav>
+    
+  
+</section>
+
+
+        
+        
+        
+        <div class="comments">
+    <script>
+  
+    let getTheme = window.localStorage && window.localStorage.getItem("colorscheme");
+  
+    getTheme = getTheme == null ? 'preferred_color_scheme' : getTheme;
+    
+    let s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.setAttribute('data-repo', 'juampatronics\/juampatronics.github.io');
+    s.setAttribute('data-repo-id', 'R_kgDOM9xmiw');
+    s.setAttribute('data-category', 'General');
+    s.setAttribute('data-category-id', 'DIC_kwDOM9xmi84DKP-d');
+    s.setAttribute('data-mapping', 'url');
+    s.setAttribute('data-term', '');
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', getTheme);
+    s.setAttribute('data-lang', 'en');
+    s.setAttribute('data-loading', 'lazy');
+    s.setAttribute('crossorigin', 'anonymous');
+    s.setAttribute('async', '');
+    document.querySelector('div.comments').innerHTML = '';
+    document.querySelector('div.comments').appendChild(s);
+  
+    </script>
+    </div>
+        
+        
+        
+      </footer>
+    </article>
+
+    
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+    2026
+     Juan Pablo de la Cruz Gutiérrez 
+    ·
+    
+      Licensed under GNU General Public License v3.0 or later
+    ·
+    
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
+  
+
+  
+
+  
+
+  
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8WK5L7HZS0"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8WK5L7HZS0');
+        }
+      </script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+
+</html>
